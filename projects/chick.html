@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>每日夸夸鸡</title><body style="background:#fffaeb;text-align:center;padding-top:35vh;color:#704822">正在加载每日夸夸鸡…<script>async function assemble(path,size){
+ const pieces=await Promise.all(Array.from({length:Math.ceil(size/5000000)},async(_,j)=>{
+ const response=await fetch(path+'.part'+j,{signal:AbortSignal.timeout(90000)});
+ if(!response.ok)throw Error('HTTP '+response.status);
+ const bytes=await response.arrayBuffer();
+ if(bytes.byteLength!==Math.min(5000000,size-5000000*j))throw Error('Incomplete download');
+ return bytes
+ }));
+ return new Blob(pieces,{type:'video/mp4'})
+}
+
+assemble('chick.html',19437316).then(b=>b.text()).then(html=>{document.open();document.write(html);document.close()}).catch(()=>document.body.innerHTML='<a href="">重新加载每日夸夸鸡</a>')
+</script>
