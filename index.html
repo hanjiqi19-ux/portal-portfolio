@@ -174,13 +174,21 @@ button:focus-visible,a:focus-visible{outline:2px solid #addefe;outline-offset:4p
 .candy-focus #world{cursor:grab}.candy-focus #world:active{cursor:grabbing}
 .candy-focus #world:after{content:"拖动旋转　·　点击返回";z-index:4;position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);letter-spacing:.14em;font-size:13px;opacity:.76;pointer-events:none}
 @media(max-width:720px){.candy-focus #world:after{bottom:12vh;white-space:nowrap}}
-</style></head>
-<body><svg style="display:none"><defs><symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol></defs></svg>
-<main id="world"><canvas id="skyfield" aria-hidden="true"></canvas><div id="shade" class="layer"></div><canvas id="dust"></canvas><div id="deepSky" class="layer" aria-hidden="true"></div><canvas id="glass"></canvas><canvas id="lights"></canvas><section id="intro" class="layer"><div class="hero"><div class="fine">HUAI’AN　 /　 PRODUCT & INTERACTION</div><h1>万象之间</h1><p class="by">我是淮安，喜欢把想法变成可以走进去的世界。</p><div class="actions"><button class="cta" id="quickList">浏览作品 <svg><use href="#next"/></svg></button><button id="quick">创作星图　✧</button></div></div></section><div id="pins" class="layer"></div>
+</style>
+<meta name="description" content="淮安的交互作品集。穿过蝴蝶星云，探索十颗作品星球，体验游戏、互动影像和记忆叙事。">
+<link rel="stylesheet" href="portal.css?v=39"></head>
+<body data-stage="home"><svg style="display:none"><defs><symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol></defs></svg>
+<main id="world"><canvas id="skyfield" aria-hidden="true"></canvas><div id="shade" class="layer"></div><canvas id="dust" aria-hidden="true"></canvas><div id="deepSky" class="layer" aria-hidden="true"></div><canvas id="glass" aria-hidden="true"></canvas><canvas id="lights" aria-hidden="true"></canvas><section id="intro" class="layer"><div class="hero">
+<div class="fine"><span class="polaris" aria-hidden="true"></span>HUAI’AN <i></i> PRODUCT &amp; INTERACTION</div>
+<h1>万象之间</h1>
+<p class="by">我是淮安，喜欢把想法变成可以走进去的世界。</p>
+<div class="actions"><button class="cta" id="quickList">探索星球 <svg aria-hidden="true"><use href="#next"/></svg></button>
+<button id="quick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>作品索引</button></div></div></section><div id="pins" class="layer" role="group" aria-label="作品星球"></div>
 <section class="layer" id="orbit" hidden><div class="fine">ORBIT　 /　 10 WORKS</div><button id="pauseOrbit">暂停公转</button><button id="skip">跳过公转 <svg><use href="#next"/></svg></button></section>
 <section class="layer" id="fan" hidden>
 <div class="mast fine">SELECTED WORKS</div>
-<button id="caption" aria-label="查看当前作品详情"><h2 id="activeName"></h2><span id="activeEn" class="fine"></span><span id="feature"></span></button>
+<div class="gesture" aria-hidden="true"><span class="desktop">滚轮或拖动切换</span><span class="touch">左右滑动切换</span></div>
+<button id="caption" aria-label="查看当前作品详情"><h2 id="activeName" aria-live="polite" aria-atomic="true"></h2><span id="activeEn" class="fine"></span><span id="feature"></span></button>
 <div class="controller">
 <button id="left" class="circle" aria-label="上一件作品"><svg style="rotate:180deg"><use href="#next"/></svg></button>
 <div id="rail" aria-label="切换作品"></div>
@@ -189,12 +197,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #addefe;outline-offset:4p
 <div class="fine" id="count"></div>
 </section>
 <section class="layer" id="detail" hidden><article><div class="fine" id="en"></div><h2 id="title"></h2><p id="desc"></p><div id="tags"></div><div id="note"><div class="fine">互动方式</div><p id="tip"></p></div><a id="visit" class="cta" target="_blank" rel="noopener">进入作品 <svg style="rotate:-45deg"><use href="#next"/></svg></a><button id="caseBtn">设计过程　↗</button></article>
-<button id="peek" class="circle" aria-label="放大观察星球" title="放大观察"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6m-1 3 6 6"/></svg></button></section><div id="cinema" hidden><div id="slot"></div><div id="filmTools"><span id="filmLabel"></span><span id="filmTime"></span><button id="fitFilm" hidden>完整画面</button></div></div></main>
+<button id="peek" class="circle" aria-label="放大观察星球" title="放大观察"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6m-1 3 6 6"/></svg></button></section><div id="cinema" hidden><div id="slot"></div><div id="filmTools"><span id="filmLabel"></span><span id="filmTime"></span>
+<button id="share" aria-label="复制此作品的分享链接"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-4.5-2 2-2a4.95 4.95 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m4 0.5-2 2.5a4.95 4.95 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg><span>复制链接</span></button><button id="fitFilm" hidden>完整画面</button></div></div></main>
 <header><button class="brand" id="home" aria-label="返回首页"><svg viewBox="0 0 48 48"><g transform="rotate(-32 24 24)"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="25" ry="6.5"/><circle cx="39" cy="19" r="2.4" fill="white"/></g></svg>PORTAL</button>
-<nav><button id="galaxy" class="on">星系</button><button id="works">作品</button><button id="about">关于</button><label id="modeUI" title="切换白天、夜晚或自动模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span id="modeText">白天</span><select id="themeChoice" aria-label="显示模式"><option value="auto">自动 · 当地时间</option><option value="day">白天 · 明亮星环</option><option value="night">夜晚 · 深空</option></select></label></nav></header>
-<footer><div id="read" class="row fine"><span id="phase">01</span><div id="scale"><b></b></div><span id="end">03</span><button id="original" aria-label="切换星云背景"><svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg><em style="font-style:normal">查看银河</em></button></div>
+<nav aria-label="主导航"><button id="galaxy" class="on">星系</button><button id="works" aria-haspopup="dialog">作品</button><button id="about" aria-haspopup="dialog">关于</button><label id="modeUI" title="切换白天、夜晚或自动模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span id="modeText">白天</span><select id="themeChoice" aria-label="显示模式"><option value="auto">自动 · 当地时间</option><option value="day">白天 · 明亮星环</option><option value="night">夜晚 · 深空</option></select></label></nav></header>
+<footer><div id="read" class="row fine"><span id="phase">01</span><div id="scale"><b></b></div><span id="end">03</span><button id="original" aria-label="切换星云背景" title="切换星云背景"><svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg><em style="font-style:normal">蝴蝶星云</em></button></div>
 <button id="step"><span>向下滚动探索</span><i class="circle"><svg style="rotate:90deg"><use href="#next"/></svg></i></button>
-<div class="row tight" id="switch" hidden><button id="inside" hidden></button><button id="back">返回星群</button><button class="circle" id="prev" aria-label="上一颗"><svg style="rotate:180deg"><use href="#next"/></svg></button><button class="circle" id="nextStar" aria-label="下一颗"><svg><use href="#next"/></svg></button></div></footer>
+<div class="row tight" id="switch" hidden><button id="inside" hidden></button><button id="back">返回星群</button><button class="circle" id="prev" aria-label="上一颗"><svg style="rotate:180deg"><use href="#next"/></svg></button><button class="circle" id="nextStar" aria-label="下一颗"><svg><use href="#next"/></svg></button></div>
+<button id="openChart" aria-haspopup="dialog"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="m4 14 9-10 4 15 9-11M4 14l13 5"/><g fill="#c5ecff"><circle cx="4" cy="14" r="1.7"/><circle cx="13" cy="4" r="1.7"/><circle cx="17" cy="19" r="1.7"/><circle cx="26" cy="8" r="1.7"/></g></svg>创作星图</button></footer>
+<div class="sr" id="status" role="status"></div>
 <dialog id="sheet" aria-labelledby="heading"><div class="panelbar"><button id="return">←　返回星系</button><span class="fine">HUAI’AN　 /　 PORTAL</span><button class="circle" aria-label="关闭" id="dismiss"><svg><use href="#cross"/></svg></button></div><div id="paper" tabindex="-1"></div></dialog>
 <div id="sweep"></div><div class="cover fine" id="wait" hidden>PORTAL</div>
 <script>
@@ -202,7 +213,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #addefe;outline-offset:4p
 const $=id=>document.getElementById(id),data=[{"name": "万家灯火", "en": "SPRING FESTIVAL FIREWORKS", "desc": "十秒倒计时之后，十一幕新春祝福依次展开，也可以切换烟花类型，在夜空中自由燃放，收下属于自己的祝福画面。", "tags": ["烟花粒子", "节日仪式", "互动音画"], "file": "https://hanjiqi19-ux.github.io/spring-festival-fireworks/", "color": "#f4c682", "type": "新春烟花", "external": true}, {"name": "星海行运", "en": "CELESTIAL TRANSITS", "desc": "从黄道天球出发，探索真实恒星星表、出生星盘与人生行运，在连续镜头航行中建立我与宇宙的连接。占星解读仅供娱乐与反思。", "tags": ["真实星表", "出生星盘", "宇宙探索"], "file": "https://hanjiqi19-ux.github.io/Celestial-Transits/", "color": "#a8cfff", "type": "天文探索", "external": true}, {"name": "星愿", "en": "WISHES IN STARLIGHT", "desc": "选一个愿望，在星光里聆听肯定语、书写想法，完成每日练习与21天主题计划，将体验留在星光档案中。", "tags": ["肯定语", "每日练习", "情感交互"], "file": "projects/wishes.html", "color": "#e7b4f4", "type": "陪伴式工具"}, {"name": "每日夸夸鸡", "en": "APPLE CHIRP", "desc": "和会说话的苹果啾啾互动，摸摸小鸡、收获鼓励、保存今日夸夸海报。", "tags": ["角色互动", "语音陪伴", "治愈系"], "file": "projects/chick.html", "color": "#f6dfa0", "type": "萌宠互动"}, {"name": "未完成博物馆", "en": "MUSEUM OF UNFINISHED THINGS", "desc": "一座收藏未完成想法的微缩展馆。走过一幅幅留白的画框，重访搁置的手稿和还在生长的创意。", "tags": ["展馆概念", "网页交互", "空间叙事"], "file": "https://eloquent-twilight-264bfb.netlify.app/", "color": "#ead0ad", "type": "在线展馆", "external": true}, {"name": "校猫日记", "en": "CAMPUS CATS DIARY", "desc": "从校园里的一次偶遇开始，认识树荫下的小猫，翻开它们的日记，和同学们一起写下新的故事。", "tags": ["校园猫咪", "故事记录", "社区主题"], "file": "https://campus-cats-diary.netlify.app/", "color": "#bde0b9", "type": "在线网站", "external": true}, {"name": "雪线之上", "en": "SNOWLINE ACADEMY", "desc": "在采尔马特雪山开启滑雪学院之旅：从新手教学到高级竞技，练习犁式、平行转弯、搓雪与刻滑，还可以体验跳台与多人联机入口。", "tags": ["滑雪模拟", "第一人称", "多人联机"], "file": "https://hanjiqi19-ux.github.io/snowline-multiplaye/", "color": "#c7efff", "type": "运动模拟", "external": true}, {"name": "记忆书店", "en": "MEMORY BOOKSTORE", "desc": "一间为时光而留的书店。打开记忆之书，整理珍贵的往事、家庭故事与旧照片，让平凡生活中的美好片段有迹可循。", "tags": ["记忆档案", "适老体验", "情感叙事"], "file": "https://relaxed-caramel-eb3de0.netlify.app/#book-mine", "color": "#e7bd86", "type": "记忆与陪伴", "external": true},{"name":"垃圾岛求生指南","type":"生存游戏","tags":["资源循环","风暴预警","家园防守"],"file":"","color":"#f3af81","en":"RUSTSHORE","desc":"在漂浮的废弃物处理区，决定何时外出收集、何时带着零件回家。这里收录了系统设计和一段 2 分 56 秒游戏宣传片。"},{"name": "苹果糖小铺", "en": "APPLE CANDY SHOP", "desc": "森林里的小动物排着队，等你做一颗苹果糖。挑选苹果，裹上晶亮的糖衣，再撒上彩糖。跟着订单招待客人，也可以在自由制作里试试自己的配方。", "tags": ["模拟经营", "自由装饰", "手绘童话"], "type": "休闲游戏", "external": true, "file": "https://hanjiqi19-ux.github.io/apple-candy-shop/", "color": "#ff8077"}],local={},urls={},N=data.length,order=[4,6,3,2,1,0,5,7],sky=$('skyfield'),dust=$('dust'),glass=$('glass'),lights=$('lights'),d=dust.getContext('2d'),c=lights.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=x=>Math.min(1,Math.max(0,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{let u=clamp((x-a)/(b-a));return u*u*(3-2*u)},pad=n=>String(n).padStart(2,'0');
 let original=location.hash==='#original';
-$('original').onclick=()=>{original=!original};
+$('original').onclick=()=>{original=!original;syncAddress()};
 // 每一项依次为分类、短标题、设计问题、关键决策、迭代路径、下一轮验证
 const cases=[
 ['互动影像','让每个人都能掌控烟花的节奏','一场编排好的烟花秀，观众什么时候能成为放烟花的人？','倒计时负责建立共同期待。进入自由燃放后，点击位置决定烟花出现在哪里，水面倒影把操作和场景联系起来。','从单次爆炸到连续祝福，再把城市灯火、烟花和倒影放进同一片夜色。','在手机横竖屏分别试一次连续点按，观察烟花密集时祝福文字是否仍能读清。'],
@@ -236,17 +247,19 @@ function setLight(first=false){
 }
 setLight(true);modeSel.onchange=()=>{keep('portal16',modeSel.value);setLight()};modeSel.onkeydown=e=>e.stopPropagation();modeSel.onwheel=e=>e.stopPropagation();
 setInterval(()=>{if(modeSel.value==='auto'&&!document.hidden&&lightGoal!==+(new Date().getHours()>=6&&new Date().getHours()<18))setLight()},30000);
-let category='全部',origin='',view='list',caseId=-1,priorScroll=0;
+let category='全部',origin='',view='gallery',caseId=-1,priorScroll=0;
 const covers=Array.from({length:8},(_,i)=>'art/'+i+'.png');
 // Add or replace a project recording by its zero-based project index.
 const media={0:'assets/fireworks.mp4',5:'assets/cats.mp4',4:'assets/museum.mp4',3:'assets/chirp.mp4',1:'assets/astra.mp4',9:'assets/apple.mp4',7:'assets/bookstore.mp4',6:'assets/snowline-120s.mp4',8:'assets/8.mp4?v=35'};
 // Same-origin copies of the two-minute film. Keep one playable URL per format.
-async function assemble(path,size){
+async function assemble(path,size,report){
+ let bytesReady=0;
  const pieces=await Promise.all(Array.from({length:Math.ceil(size/5000000)},async(_,j)=>{
  const response=await fetch(path+'.part'+j,{signal:AbortSignal.timeout(90000)});
  if(!response.ok)throw Error('HTTP '+response.status);
  const bytes=await response.arrayBuffer();
  if(bytes.byteLength!==Math.min(5000000,size-5000000*j))throw Error('Incomplete download');
+ bytesReady+=bytes.byteLength;report(Math.floor(100*bytesReady/size));
  return bytes
  }));
  return new Blob(pieces,{type:'video/mp4'})
@@ -255,11 +268,15 @@ const splitFiles={"assets/apple.mp4": 18316854, "assets/8.mp4": 20663305, "asset
 const filmCache=new Map();
 const embeddedSnow='';
 const embeddedAstra='';const embeddedChirp='';const embeddedBook='';const embeddedApple='';
-function alternate(kind,i){
+function alternate(kind,i,report){
  const key=i+':'+kind;
- if(filmCache.has(key))return filmCache.get(key);
+ if(filmCache.has(key)){
+  const hit=filmCache.get(key);
+  filmCache.delete(key);filmCache.set(key,hit);
+  return hit
+ }
  const task=(async()=>{
-  if(kind==='parts'){const path=media[i].split('?')[0];return URL.createObjectURL(await assemble(path,splitFiles[path]))}
+  if(kind==='parts'){const path=media[i].split('?')[0];return URL.createObjectURL(await assemble(path,splitFiles[path],report))}
   if(kind==='mp4'){
    const res=await fetch(media[i],{signal:AbortSignal.timeout(18000)});
    if(!res.ok)throw Error('mp4');
@@ -279,22 +296,30 @@ function alternate(kind,i){
   return URL.createObjectURL(file)
  })();
  filmCache.set(key,task);
- task.catch(()=>filmCache.delete(key));
+ // Bound retained film blobs while keeping a main player open behind a case.
+ task.catch(()=>{if(filmCache.get(key)===task)filmCache.delete(key)});
+ for(const [oldKey,previous] of filmCache){
+  if(filmCache.size<=2)break;
+  if(oldKey===key||oldKey===player?.dataset.cacheKey)continue;
+  filmCache.delete(oldKey);
+  previous.then(url=>{if(url.startsWith('blob:'))URL.revokeObjectURL(url)},()=>{})
+ }
  return task
 }
 function projectPlayer(v,main,i){
  const label=main?$('filmLabel'):v.parentElement.querySelector('figcaption');
  const caption=main?'作品演示':i===0?'万家灯火　·　作品演示　01:33':i===4?'未完成博物馆　·　宣传片　02:20':i===8?'垃圾岛求生指南　·　宣传片　02:56':i===1?'星海行运　·　作品演示　01:22':i===3?'每日夸夸鸡　·　作品演示　00:47':i===9?'苹果糖小铺　·　制作演示　02:40':i===7?'记忆书店　·　作品演示　01:05':'雪线之上　·　雪道实机演示　02:00';
  const alive=()=>v.isConnected&&(!main||player===v);
- const formats=splitFiles[media[i].split('?')[0]]?([0,4,8].includes(i)?['parts']:v.canPlayType('video/mp4')?['parts','webm']:['webm','parts']):v.canPlayType(i===7?'video/mp4; codecs="avc1.640032"':'video/mp4; codecs="avc1.640020"')?['direct','webm','mp4']:['webm','direct','mp4'];
+ const formats=i===5?['direct']:splitFiles[media[i].split('?')[0]]?([0,4,8].includes(i)?['parts']:v.canPlayType('video/mp4')?['parts','webm']:['webm','parts']):v.canPlayType(i===7?'video/mp4; codecs="avc1.640032"':'video/mp4; codecs="avc1.640020"')?['direct','webm','mp4']:['webm','direct','mp4'];
  let id=0,clock,seek=0;
+ if(main)v.controls=false;
  function attempt(n){
   if(!alive())return;
   clearTimeout(clock);const token=++id;
   const ok=()=>token===id&&alive();
   v.onerror=null;
   if(n===formats.length){
-   label.innerHTML='<button type="button" class="retryMovie">重新加载视频 ↻</button>';
+   v.controls=false;label.innerHTML='<button type="button" class="retryMovie">重新加载视频 ↻</button>';
    label.firstChild.onclick=()=>attempt(0);return
   }
   label.textContent=n?'正在切换播放源…':'视频加载中…';
@@ -302,13 +327,17 @@ function projectPlayer(v,main,i){
   function attach(src){
    if(!ok())return;
    v.onerror=fail;
-   v.onloadeddata=()=>{if(ok()){clearTimeout(clock);label.textContent=caption;if(seek&&seek<v.duration)v.currentTime=seek}};
+   if(main)v.controls=true;
+   v.onloadeddata=()=>{if(ok()){clearTimeout(clock);v.controls=true;label.textContent=caption;if(seek&&seek<v.duration)v.currentTime=seek}};
    v.src=src;
    clock=setTimeout(()=>{if(ok()&&v.readyState<2)fail()},18000);
    if(main&&!reduce&&!modal)v.play().catch(()=>{})
   }
   const kind=formats[n];
-  if(kind==='direct')attach(media[i]);else alternate(kind,i).then(attach,fail)
+  v.dataset.cacheKey=i+':'+kind;
+  if(kind==='direct')attach(media[i]);else alternate(kind,i,percent=>{
+   if(ok())label.textContent=percent<100?'加载中 '+percent+'%':'正在准备播放…'
+  }).then(attach,fail)
  }
  v.preload='auto';attempt(0)
 }
@@ -316,7 +345,7 @@ function projectPlayer(v,main,i){
 const screenBox=$('cinema'),filmSlot=$('slot'),filmTools=$('filmTools');
 let filmAspect=16/9,trimBars=false;
 function fitFrame(w,h,m,ratio){
- const maxW=w*(m?.91:.50),maxH=h*(ratio<.8?(m?.347:.693):m?.318:.607);
+ const maxW=w*(m?.89:.5),maxH=h*(ratio<.8?(m?.322:.639):m?.309:.60);
  const width=Math.min(maxW,maxH*ratio);
  return [width,width/ratio]
 }
@@ -338,7 +367,7 @@ function loadFilm(i){
  const src=media[i];
  trimBars=false;
  $('fitFilm').hidden=!trimBars;$('fitFilm').textContent='完整画面';$('filmTime').textContent='';
- filmAspect=i===0?1686/808:i===5?1920/888:i===4?1580/730:i===8?1346/680:i===6?1348/648:i===7?2556/1174:i===1?2548/1164:i===3?2552/1236:i===9?694/1234:16/9;filmSlot.classList.toggle('wide',trimBars);lastView='';
+ filmAspect=i===2?1:i===0?1686/808:i===5?1920/888:i===4?1580/730:i===8?1346/680:i===6?1348/648:i===7?2556/1174:i===1?2548/1164:i===3?2552/1236:i===9?694/1234:16/9;filmSlot.classList.toggle('wide',trimBars);lastView='';
  $('filmLabel').textContent=src?'作品演示':'概念插画';
  function cover(error){
   if(activeFilm!==i)return;
@@ -348,13 +377,12 @@ function loadFilm(i){
   if(error){$('filmLabel').textContent='视频无法播放';$('fitFilm').hidden=true;filmAspect=16/9;lastView=''}
  }
  if(!src){cover(false);return}
- const v=document.createElement('video');player=v;v.controls=true;v.playsInline=true;v.muted=true;v.loop=!reduce;
+ const v=document.createElement('video');player=v;v.controls=true;v.poster=poster(i);v.playsInline=true;v.muted=true;v.loop=!reduce;
  v.setAttribute('aria-label',data[i].name+'演示');v.onerror=()=>{if(player===v)cover(true)};
  v.onloadedmetadata=v.onresize=()=>{if(player!==v)return;
    if(trimBars&&(v.videoWidth!==960||v.videoHeight!==540||Math.abs(v.duration-30)>.05)){trimBars=false;$('fitFilm').hidden=true} measureFilm();if(Number.isFinite(v.duration))$('filmTime').textContent=pad(Math.floor(v.duration/60))+':'+pad(Math.floor(v.duration%60))
  };
- filmSlot.append(v);if(i===1||i===3||i===6||i===7||i===9||i===0||i===4||i===8){projectPlayer(v,true,i);return}v.src=src;
- if(!reduce&&!modal)v.play().catch(()=>{});
+ filmSlot.append(v);projectPlayer(v,true,i);
 }
 function drawFilm(X,Y,R){
  const k=smooth(.38,.96,focus)*(1-smooth(0,.58,loupe));
@@ -362,8 +390,9 @@ function drawFilm(X,Y,R){
  if(activeFilm!==selected)loadFilm(selected);
  screenBox.hidden=false;
  screenBox.classList.toggle("portrait",filmAspect<.8);const [targetW,targetH]=fitFrame(W,H,M,filmAspect);
+ if(M)$('detail').style.setProperty('--below-film',(H*.295+targetH/2+Math.min(68,H*.08))+'px');
  const width=lerp(2*R,targetW,k),height=lerp(2*R,targetH,k);
- let xx=lerp(X,W*(M?.5:.692),k),yy=lerp(Y,H*(M?.284:.471),k);
+ let xx=lerp(X,W*(M?.5:.692),k),yy=lerp(Y,H*(M?.295:.471),k);
  let rect=[xx,yy,width,height,k].join();
  if(oldRect!==rect){
  oldRect=rect;screenBox.style.setProperty('--rim',data[selected].color);
@@ -380,38 +409,75 @@ function retreat(){
  enter=false;setStage('returning')
 }
 
-function panel(kind,markup){player?.pause();
+let focusBeforeSheet=null, resumeAfterSheet=false;
+function panel(kind,markup){
+ if(!sheet.open){focusBeforeSheet=document.activeElement;resumeAfterSheet=!!player&&!player.paused}
+ player?.pause();sheet.dataset.kind=kind;
+
  modal=kind;paper.innerHTML=markup;paper.scrollTop=0;
  if(!sheet.open)sheet.showModal();
- $('return').textContent=kind==='case'&&origin?'←　返回'+(origin==='map'?'创作星图':'作品索引'):'←　返回星系';
+ $('return').textContent=kind==='case'&&origin?'←　返回'+(origin==='map'?'创作星图':'作品索引'):'←　返回'+(stage==='home'?'星系':stage==='detail'?'作品':'星群');
  paper.focus({preventScroll:true})
 }
-function closeModal(){paper.replaceChildren();modal=null;sheet.close();origin='';prevTime=performance.now();lastView=''}
-$('dismiss').onclick=closeModal;sheet.oncancel=e=>{e.preventDefault();closeModal()};
-$('return').onclick=()=>{if(modal==='case'&&origin){index(origin);paper.scrollTop=priorScroll}else closeModal()};
+function closeModal(){
+ paper.replaceChildren();modal=null;sheet.close();origin='';prevTime=performance.now();lastView='';
+ if(focusBeforeSheet?.isConnected)focusBeforeSheet.focus({preventScroll:true});
+ if(resumeAfterSheet&&!document.hidden&&player)player.play().catch(()=>{});
+ focusBeforeSheet=null;resumeAfterSheet=false
+}
+$('dismiss').onclick=closeModal;sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}});sheet.oncancel=e=>{e.preventDefault();closeModal()};
+$('return').onclick=()=>{if(modal==='case'&&origin){index(origin);paper.scrollTop=priorScroll;paper.querySelector('[data-case="'+caseId+'"]')?.focus({preventScroll:true})}else closeModal()};
 const navTitle=(en,title)=>'<div class="fine">'+en+'</div><h2 id="heading">'+title+'</h2>';
-function index(type='list'){
+function poster(i){return media[i]?'posters/'+i+'.webp':covers[i]}
+function index(type='gallery'){
  view=type;
  const rank=sequence.filter(i=>category==='全部'||(category==='代表作'?featured.includes(i):cases[i][0]===category));
  const options=['全部','代表作','游戏系统','空间探索','记忆叙事','情感工具','互动影像'];
  const tabs='<div class="tabs">'+options.map(k=>'<button '+(category===k?'class="chosen"':'')+' data-filter="'+k+'">'+k+'</button>').join('')+'</div>';
- const heading='<div class="headingRow"><div>'+navTitle('PROJECT ARCHIVE　 /　 10',type==='map'?'创作星图':'作品索引')+'</div><button class="toggle" id="layout">'+(type==='map'?'☷　列表浏览':'✧　创作星图')+'</button></div>';
+ const layoutNames={gallery:'画廊',list:'列表',map:'星图'};
+ const layoutIcons={
+  gallery:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+  map:'M3 14 9 4l5 15 7-10M3 14l11 5M2 14h2M8 4h2m3 15h2m5-10h2'
+ };
+ const layouts=Object.entries(layoutNames).map(([key,name])=>
+  '<button data-layout="'+key+'" aria-pressed="'+(key===type)+'" title="'+name+'" aria-label="'+name+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+layoutIcons[key]+'"/></svg><span>'+name+'</span></button>').join('');
+ const heading='<div class="headingRow"><div>'+navTitle('PROJECT ARCHIVE　 /　 '+pad(rank.length),type==='map'?'创作星图':'作品索引')+'</div><div id="views" role="group" aria-label="切换视图">'+layouts+'</div></div>';
  const pos=[[84,35],[58,17],[26,83],[12,61],[77,12],[81,77],[15,19],[61,67],[31,39],[42,61]];
  let rows=rank.map(i=>'<button class="projectRow" data-case="'+i+'" style="--ink:'+data[i].color+'"><span class="emblem">'+glyph(i)+'</span><span><b>'+data[i].name+'</b><small>'+cases[i][1]+'</small></span><span class="genre">'+cases[i][0]+'</span><span class="level">'+(featured.includes(i)?'代表作':'实验')+'</span><span>↗</span></button>').join('');
  let chart='<div class="chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+[[6,8],[1,4],[2,3],[5,7],[8,1],[8,7],[4,0],[7,2],[9,8],[9,7]].filter(p=>p.every(i=>rank.includes(i))).map(([a,b])=>'<line x1="'+pos[a][0]+'" y1="'+pos[a][1]+'" x2="'+pos[b][0]+'" y2="'+pos[b][1]+'"/>').join('')+'</svg>'+rank.map(i=>'<button data-case="'+i+'" style="--ink:'+data[i].color+';left:'+pos[i][0]+'%;top:'+pos[i][1]+'%"><span class="emblem">'+glyph(i)+'</span>'+data[i].name+'</button>').join('')+'</div>';
- panel(type,heading+tabs+(type==='map'?chart:rows));
- $('layout').onclick=()=>index(type==='map'?'list':'map');
- paper.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{category=b.dataset.filter;index(type)});
+ const gallery='<div class="gallery">'+rank.map((i,index)=>
+  '<button class="tile" data-case="'+i+'" style="--rank:'+Math.min(index,5)+';--ink:'+data[i].color+'">'+
+   '<span class="still"><img loading="lazy" alt="" src="'+poster(i)+'"></span>'+
+   '<span class="tileTitle"><b>'+data[i].name+'</b><svg aria-hidden="true"><use href="#next"/></svg></span>'+
+   '<small><span>'+cases[i][0]+'</span><i></i>'+data[i].en+'</small></button>').join('')+'</div>';
+ panel(type,heading+tabs+(type==='map'?chart:type==='list'?rows:gallery));
+ paper.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.layout===type)return;
+  index(b.dataset.layout);
+  paper.querySelector('[data-layout][aria-pressed="true"]').focus({preventScroll:true});
+ });
+ paper.querySelectorAll('[data-filter]').forEach(b=>{
+  b.setAttribute('aria-pressed',b.dataset.filter===category);
+  b.onclick=()=>{
+   if(category===b.dataset.filter)return;
+   category=b.dataset.filter;index(type);
+   paper.querySelector('[data-filter].chosen').focus({preventScroll:true});
+  }
+ });
  paper.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{priorScroll=paper.scrollTop;study(+b.dataset.case,type)});
 }
 function study(i,from=''){
  origin=from;caseId=i;let it=data[i],a=cases[i];
  const film=media[i]?'<figure><video preload="metadata" muted controls playsinline '+(i===1||i===3||i===6||i===7||i===9||i===0||i===4||i===8?'data-project-film':'src="'+media[i]+'"')+'></video><figcaption>'+(i===1||i===3||i===6||i===7||i===9?i===1?'星海行运　·　作品演示　01:22':i===3?'每日夸夸鸡　·　作品演示　00:47':i===9?'苹果糖小铺　·　制作演示　02:40':i===7?'记忆书店　·　作品演示　01:05':'雪线之上　·　雪道实机演示　02:00':i===4?'未完成博物馆　·　宣传片　02:20':i===5?'校猫日记　·　作品演示　01:22':i===0?'万家灯火　·　作品演示　01:33':'垃圾岛求生指南　·　宣传片　02:56')+'</figcaption></figure>':'<figure class="concept"><img width="768" height="768" src="'+covers[i]+'" alt="'+it.name+'概念插画"><figcaption>'+it.name+'　·　概念插画</figcaption></figure>';
  panel('case','<div class="caseGrid"><section>'+navTitle(pad(i+1)+'　/　'+it.en,it.name)+'<h3>'+a[1]+'</h3><p>'+it.desc+'</p><div class="actions">'+(i===8?'':'<a class="cta" id="try" target="_blank" rel="noopener">进入作品 ↗</a>')+'<button id="locate">定位星球　◎</button></div>'+film+'</section><section>'+['起点','设计选择','迭代过程','下一步验证'].map((k,j)=>'<div class="chapter"><small>0'+(j+1)+'　'+k+'</small><p>'+a[j+2]+'</p></div>').join('')+'<button class="nextCase" id="nextCase">下一个案例　'+data[sequence[(sequence.indexOf(i)+1)%N]].name+' →</button></section></div>');
- if(i===1||i===3||i===6||i===7||i===9||i===0||i===4||i===8)projectPlayer(paper.querySelector('video[data-project-film]'),false,i);
+ if(media[i]){
+  const v=paper.querySelector('video');v.poster=poster(i);v.setAttribute('aria-label',it.name+'作品演示');
+  if(v.hasAttribute('data-project-film'))projectPlayer(v,false,i);
+ }
  if(i!==8){let btn=$('try');btn.href=it.file;if(local[i]){btn.removeAttribute('href');btn.textContent='正在准备作品';localLink(i).then(url=>{btn.href=url;btn.textContent='进入作品 ↗'})}}
  $('nextCase').onclick=()=>study(sequence[(sequence.indexOf(i)+1)%N],from);
- $('locate').onclick=()=>{closeModal();jump(i);browse();choose(i,true)};
+ $('locate').onclick=()=>{closeModal();openWork(i)};
 }
 function about(){
  panel('about','<div class="caseGrid"><section>'+navTitle('ABOUT　 /　 HUAI’AN','你好，我是淮安。')+'<h3>我喜欢把抽象的想法，变成可以走进去的世界。</h3><p>我在华南理工大学学习环境设计与工业设计。从一间书店的窗户，到雪道上的第一次转弯，我喜欢观察人走进一个空间后，会先看哪里，又会在哪一步停下来。</p><p>我用 AI 制作可交互的原型，在体验中发现问题，再修改规则、信息和反馈。</p><div class="actions"><a class="cta" href="mailto:han4293@qq.com">han4293@qq.com ↗</a><button id="copy">复制邮箱</button></div><p><a href="https://github.com/hanjiqi19-ux" target="_blank" rel="noopener">GitHub　↗</a></p></section><section>'+[['空间与交互','从《星海行运》开始，看看我怎样把星表里的数据变成一片可以探索的天空。',1],['产品与叙事','《记忆书店》从家人和照片入手，探索如何让记录往事这件事更容易开始。',7],['规则与反馈','在《雪线之上》里，我反复调整转向、摔倒和重新起身的反馈。',6]].map(([k,v,i])=>'<div class="chapter"><small>'+k+'</small><p>'+v+'</p><button data-study="'+i+'">阅读案例 →</button></div>').join('')+'<p class="credits">星空影像与纹理来源　ESO / S. Brunier、NASA、ESA、J. Kastner、JPL、USGS。蝴蝶星云 NGC 6302 的双翼以发光粒子模拟。星云深度、星点、星环和运动速度为艺术化呈现。</p></section></div>');
@@ -580,15 +646,15 @@ function optics(t,x,y,p){
  const portrait=smooth(.78,1.18,H/W),wide=smooth(1,1.9,W/H);
  const aimX=reduce?0:x+.105*Math.sin(.19*t),aimY=reduce?0:y+.11*Math.cos(.15*t);
  const angle=lerp(.105+.088*wide,-.19,portrait);
- const side=Math.min(W*lerp(.87-.145*wide,1.07,portrait),H*(1.155+.184*wide));
- const zoom=side/(1-.56*p*p);
- return {x:W*lerp(.555+.052*wide,.504,portrait)-aimX*side*.014,
-   y:H*lerp(.513,.61,portrait)-aimY*side*.011,
+ const side=Math.min(W*lerp(.733-.077*wide,1.07,portrait),H*(1.155+.184*wide));
+ const zoom=Math.min(side,portrait>.85?H*.536:side)/(1-.56*p*p);
+ return {x:W*lerp(.613+.022*wide,.505,portrait)-aimX*side*.014,
+   y:H*lerp(.51,.633,portrait)-aimY*side*.011,
    yaw:-aimX*.065,pitch:-aimY*.054,cos:Math.cos(angle),sin:Math.sin(angle),zoom,
    fly:p,visibility:1-smooth(.08,.94,p)};
 }
 function makeGPU(el){
- const g=el.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false});
+ const g=el.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,failIfMajorPerformanceCaveat:true});
  if(!g)return null;
  function program(vs,fs){
   let p=g.createProgram();
@@ -1505,8 +1571,11 @@ let seed=3767;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647
 // Preserve the seeded ring particles after removing the legacy 850-star overlay.
 for(let i=0;i<4250;i++)rnd();
 const flecks=Array.from({length:100},()=>[rnd()*6.28,Math.sqrt(rnd())*.96,rnd(),rnd()*6.28]);
-const far=[[.13,.66],[.5,.56],[.72,.19],[.31,.81],[.81,.58],[.88,.35],[.49,.23],[.63,.74],[.73,.86],[.32,.24]],fm=[[.13,.47],[.6,.43],[.84,.2],[.18,.76],[.84,.61],[.91,.35],[.32,.6],[.54,.73],[.76,.79],[.16,.28]];
-const pins=data.map((it,i)=>{let el=document.createElement('button');el.className='point';el.innerHTML='<span>'+it.name+'</span>';el.onclick=()=>selectPin(i);el.setAttribute('aria-label',it.name);$('pins').append(el);return el});
+const far=[[.142,.798],[.805,.754],[.665,.142],[.348,.849],[.925,.549],[.855,.324],[.519,.249],[.575,.817],[.703,.532],[.281,.172]],
+ fm=[[.13,.52],[.596,.799],[.845,.424],[.118,.765],[.868,.637],[.832,.534],[.402,.479],[.405,.705],[.521,.568],[.24,.627]];
+const pins=data.map((it,i)=>{let el=document.createElement('button');el.className='point';el.dataset.id=i;
+ el.innerHTML='<span>'+it.name+'</span><i class="beacon" aria-hidden="true"></i>';
+ el.style.setProperty('--beam',it.color);el.onclick=()=>selectPin(i);el.setAttribute('aria-label',it.name);$('pins').append(el);return el});
 function size(){W=Math.max(1,$('world').clientWidth);H=Math.max(1,$('world').clientHeight);M=W/H<.8;D=Math.min(devicePixelRatio||1,2.25,3840/W,3840/H,Math.sqrt(8400000/(W*H)));for(let cv of [dust,glass,lights]){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}for(let ctx of [c,d])ctx.setTransform(D,0,0,D,0,0);if(gl)gl.viewport(0,0,glass.width,glass.height);lastView=''}
 function gleam(ctx,X,Y,r,col,alpha,spike){
  ctx.globalAlpha=clamp(alpha);let g=ctx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.055,'#ffffff');g.addColorStop(.135,col+'e3');g.addColorStop(.31,col+'58');g.addColorStop(.63,col+'16');g.addColorStop(1,col+'00');ctx.fillStyle=g;ctx.fillRect(X-r,Y-r,r*2,r*2);
@@ -1520,9 +1589,13 @@ const dots=data.map((v,i)=>{let el=document.createElement('button');el.setAttrib
 notes.push('查看设计过程，播放宣传片，留意风暴前的物资选择。');notes.push('看看柜台上的订单，选一颗苹果，蘸上糖浆，再按客人的喜好装饰。');function fill(i){
  if(wrap(i)===9&&selected!==9){candyYaw=0;candyPitch=.336;candyPause=time+.22}
  selected=wrap(i);let it=data[selected];
+ if(stage==='detail'){syncAddress();$('status').textContent=it.name}
+ $('caption').setAttribute('aria-label','查看'+it.name+'详情');
+ $('share').querySelector('span').textContent='复制链接';
  $('world').style.setProperty('--accent','color-mix(in srgb,'+it.color+' 42%,#d0e9ff)');
   for(let k of ['desc','en','title'])$(k).textContent=k==='title'?it.name:it[k];
- $('tags').textContent=it.tags.join('　·　');$('visit').href=it.file;
+ $('title').classList.toggle('long',it.name.length>6);
+ $('tags').replaceChildren(...it.tags.map(tag=>{let el=document.createElement('span');el.textContent=tag;return el}));$('visit').href=it.file;
  $('visit').hidden=selected===8;$('caseBtn').textContent=selected===8?'观看宣传片与案例　↗':'设计过程　↗';
  if(local[selected]){
   let id=selected;$('visit').removeAttribute('href');
@@ -1534,20 +1607,91 @@ notes.push('查看设计过程，播放宣传片，留意风暴前的物资选�
  $('count').textContent=pad(selected+1)+'　/　'+pad(N);
  dots.forEach((el,j)=>{el.classList.toggle('active',j===selected);el.setAttribute('aria-pressed',j===selected)});
 }
-function setStage(s){stage=s;$('intro').inert=s!=='home';if(s==='detail')keep('lastWork',selected);elapsed=0;lastView='';$('intro').inert=s!=='home';document.body.dataset.stage=s}
+let keyboardInput=false;
+addEventListener('keydown',()=>{keyboardInput=true},true);
+addEventListener('pointerdown',()=>{keyboardInput=false},true);
+const initialTitle=document.title;
+function syncAddress(){
+ const detail=stage==='detail', slug=detail?(macro&&selected===9?'apple-model':slugs[selected]):stage==='fan'?'works':stage==='home'&&original?'original':'';
+ document.title=detail?data[selected].name+' · 万象之间':initialTitle;
+ if(location.protocol==='file:')return;
+ try{
+  const address=new URL(location.href);
+  address.hash=slug;
+  if(location.href!==address.href)history.replaceState(null,'',address.href)
+ }catch{}
+}
+function setStage(s){
+ stage=s;elapsed=0;lastView='';
+ $('intro').inert=s!=='home';
+ document.body.dataset.stage=s;
+ if(s==='detail')keep('lastWork',selected);
+ if(['detail','home','fan'].includes(s))syncAddress();
+ if(s==='detail'||s==='fan'){
+  const current=s==='fan'?'caption':'title';
+  $(current).tabIndex=s==='fan'?0:-1;
+  requestAnimationFrame(()=>{
+   if(stage!==s||modal||!keyboardInput)return;
+   if(document.activeElement===document.body||document.activeElement.closest('#world,#step,#back'))$(current).focus({preventScroll:true})
+  });
+ }
+}
+function openWork(i){
+ jump(i);browse();choose(i,true)
+}
+function applyAddress(){
+ const key=location.hash.slice(1),i=slugs.indexOf(key);
+ if(modal)closeModal();
+ if(key==='works'){browse();return}
+ if(key==='apple-model'){
+  jump(9);browse();focus=loupe=1;zoom(true);setStage('detail');return
+ }
+ if(i>=0){openWork(i);return}
+ if(key==='original'){home();original=true;syncAddress();return}
+ if(stage!=='home'||original){original=false;home()}
+}
+function entrance(){
+ if(reduce)return;
+ for(const id of ['dust','lights','glass']){
+  const surface=$(id);
+  surface.animate([{opacity:0,transform:'scale(.65)'},{opacity:1,transform:'scale(1)'}],
+   {duration:700,easing:'cubic-bezier(.16,.78,.26,1)'})
+ }
+}
+let shareTimer;
+$('share').onclick=async()=>{
+ const name=$('share').querySelector('span'),work=selected;
+ const url=new URL(location.href);url.hash=slugs[work];
+ let copied=false;
+ try{await navigator.clipboard.writeText(url.href);copied=true}catch{
+  const field=document.createElement('input');field.value=url.href;
+  field.className='sr';document.body.append(field);field.select();
+  try{copied=document.execCommand('copy')}catch{}
+  field.remove();$('share').focus({preventScroll:true})
+ }
+ if(work!==selected)return;
+ name.textContent=copied?'已复制':'请复制地址栏';
+ $('status').textContent=copied?data[work].name+'链接已复制':'请从浏览器地址栏复制链接';
+ clearTimeout(shareTimer);shareTimer=setTimeout(()=>name.textContent='复制链接',2000)
+};
+
 function start(){if(stage!=='home')return;paused=false;$('pauseOrbit').textContent='暂停公转';flight=0;velocity=1;loadPlanets();goal=position=selected;turn=arrival=fan=focus=0;wingU=0;wingPassed=false;wingRate=1;setStage(reduce||original?'orbit':'unfold')}
 function home(){wingPassed=false;stopFilm();screenBox.hidden=true;if(stage!=='home'){original=false;skyMix=reduce?0:stage==='unfold'?smooth(.73,.99,wingU):1}zoom(false);enter=false;arrival=turn=fan=focus=0;goal=position=selected;setStage('home')}
 function browse(){stopFilm();screenBox.hidden=true;loadPlanets();zoom(false);enter=false;position=goal=selected;arrival=fan=turn=1;focus=0;setStage('fan')}
 function choose(i,open=false){
+ if(stage==='fan'&&!open&&wrap(i)!==selected){
+  const amount=delta(i-goal);
+  if(!reduce)$('caption').animate([{translate:Math.sign(amount)*'20'+'px 0',filter:'blur(2px)'},{translate:'0 0',filter:'none'}],{duration:410,easing:'cubic-bezier(.15,.75,.35,1)'});
+ }
  if(stage==='orbit'&&turn<1&&!open)return;
  goal+=delta(i-goal);fill(i);enter=open;
 }
 function selectPin(i){
- if(stage==='home'||stage==='orbit'){jump(i);browse();choose(i,true);return}
+ if(stage==='home'||stage==='orbit'){openWork(i);return}
  if(stage==='fan')choose(i,true);
 }
 function jump(i){zoom(false);goal=position=wrap(i);fill(i);document.querySelector('article').scrollTop=0}
-function zoom(b){candyDrag=null;innerView=false;macro=b;$('back').textContent=b?'退出特写':'返回星群'}
+function zoom(b){candyDrag=null;innerView=false;macro=b;document.body.classList.toggle('macro',b);if(stage==='detail')syncAddress();$('back').textContent=b?'退出特写':'返回星群'}
 function frame(now){
  if(W!==$('world').clientWidth||H!==$('world').clientHeight||Math.abs(D-Math.min(devicePixelRatio||1,2.25,3840/W,3840/H,Math.sqrt(8400000/(W*H))))>.001||[dust,lights,glass].some(el=>el.width!==Math.round(W*D)||el.height!==Math.round(H*D)))size();
 if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
@@ -1569,9 +1713,9 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
   if(fan>=1)browse()
  }
  if(stage==='fan'){
-  position=lerp(position,goal,reduce?1:1-Math.exp(-dt*10.8));
+  if(!drag?.sliding)position=lerp(position,goal,reduce?1:1-Math.exp(-dt*12.5));
   if(Math.abs(goal-position)<.002)position=goal;
-  if(enter&&Math.abs(position-goal)<.04){position=goal;enter=false;setStage('isolate')}
+  if(enter&&!drag?.sliding&&Math.abs(position-goal)<.04){position=goal;enter=false;setStage('isolate')}
  }
  if(stage==='isolate'){
   focus=reduce?1:clamp(elapsed/1.08);
@@ -1585,7 +1729,9 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  $('original').hidden=stage!=='home';
  if($('original').dataset.state!==String(original)){
   $('original').dataset.state=String(original);
-  $('original').lastChild.textContent=original?'返回蝴蝶星云':'查看银河';
+  $('original').lastChild.textContent=original?'银河':'蝴蝶星云';
+  $('original').title=original?'切换为蝴蝶星云':'切换为银河';
+  $('original').setAttribute('aria-label',$('original').title);
   $('original').setAttribute('aria-pressed',String(original));
  }
  for(const ctx of [d,c]){
@@ -1610,12 +1756,12 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
   const rr=.77*Math.min(M?.099*W:.066*W,(M?.058:.094)*H);
   let r=rr*(.64+.56*depth)*distance*(featured.includes(i)?1.055:.86);
   const mainR=.86*Math.min(W*(M?.305:.163),H*(M?.164:compact?.188:.211)),bend=Math.min(4,ad);
-  let off=M?.468*W*ad:Math.min(.196*W,.404*H)*ad*(1-.115*Math.max(0,bend-1));
+  let off=M?.486*W*ad:Math.min(.208*W,.42*H)*ad*(1-.14*Math.max(0,bend-1));
   const nearCandy=1-smooth(0,1,Math.abs(delta(9-position)));
   off+=nearCandy*smooth(0,1,ad)*(M?.065*W:.034*W);
   const highlight=1-smooth(0,1,ad);
   let scale=highlight*.31+.69-.088*bend;
-  let aX=W*.5+Math.sign(j)*off,aY=H*((M?.411:compact?.375:.397)+.013*bend+.018*bend*bend);
+  let aX=W*.5+Math.sign(j)*off,aY=H*((M?.391:compact?.351:.379)+.013*bend+.018*bend*bend);
   let al=1-smooth(0,.74,fan)*smooth(3.08,3.85,ad),lum=1-fan*(1-highlight)*(.14+.105*bend);
   let depart=smooth(0,.35,focus);
   if(i!==selected){al*=1-depart;aX+=(aX-W*.5)*.45*depart;aY+=H*.15*depart}
@@ -1627,11 +1773,14 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
   return {i,X,Y,r,al,lum,ad,priority:lerp(depth,4-ad,fan)}
  }).sort((a,b)=>a.priority-b.priority);
  for(let {i,X,Y,r,al,lum,ad,priority} of nodes){
-  let k=1+.4*Math.sin(7*i),hit=pins[i],color=data[i].color,rr=Math.max(21,r);
+  let hit=pins[i],color=data[i].color,rr=Math.max(23,r);
   if(stage==='unfold')al*=1-smooth(0,.15,wingU)+smooth(.84,1,wingU);
   hit.hidden=stage==='unfold'||focus>0||al<.15||X+1.45*r<0||X-1.45*r>W;
   hit.disabled=stage==='orbit'&&arrival<.7;
-  hit.style.cssText='width:'+2*rr+'px;height:'+2*rr+'px;transform:translate3d('+(X-rr)+'px,'+(Y-rr)+'px,0);z-index:'+Math.floor(10+priority*10);
+  hit.classList.toggle('leader',i===selected);
+  hit.classList.toggle('edge',X<Math.max(66,W*.042)||X>W-Math.max(66,W*.042));
+  hit.tabIndex=stage==='fan'&&ad>.5?-1:0;
+  hit.style.cssText='--beam:'+color+';width:'+2*rr+'px;height:'+2*rr+'px;transform:translate3d('+(X-rr)+'px,'+(Y-rr)+'px,0);z-index:'+Math.floor(10+priority*10);
   hit.firstChild.style.opacity=(smooth(.6,1,arrival)*(1-smooth(0,.42,fan)))+smooth(.8,1,fan)*smooth(.69,1,ad)*al*(1-smooth(3,3.22,ad))*(M?0:1);
   if(i===selected){
    drawFilm(X,Y,r*lerp(.86,.683,power(i)));
@@ -1685,9 +1834,9 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  $('detail').hidden=fade<.01||loupe>.99;$('detail').style.opacity=fade*(1-loupe);
  $('orbit').hidden=stage!=='orbit';$('orbit').style.opacity=smooth(.65,1,arrival)*(1-smooth(0,.34,fan));
  $('fan').hidden=fan<.67||focus>.29;$('fan').style.opacity=smooth(.67,1,fan)*(1-smooth(0,.28,focus));
- $('caption').style.opacity=1-.82*smooth(0,.57,Math.abs(goal-position));
+ $('caption').style.opacity=1-.66*smooth(0,.82,Math.abs(goal-position));
  $('step').hidden=focus>0;$('switch').hidden=stage==='home'||stage==='unfold';
- $('step').firstChild.textContent=stage==='home'?'向下滚动探索':stage==='unfold'?'跳过展翅':'查看作品';
+ $('step').firstChild.textContent=stage==='home'?(M?'上滑探索':'滚动探索'):stage==='unfold'?'跳过展翅':'查看作品';
  $('step').querySelector('svg').style.rotate=stage==='home'?'90deg':'-45deg';
  $('back').textContent=stage==='fan'?'返回星云':macro?'退出特写':'返回星群';
  $('phase').textContent=pad(focus?selected+1:1);$('end').textContent=focus?pad(N):'03';
@@ -1695,13 +1844,17 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  $('works').classList.toggle('on',stage!=='home');$('galaxy').classList.toggle('on',stage==='home');
  $('pins').classList.add('ready');window.progress=arrival+turn+fan+focus;requestAnimationFrame(frame)
 }
-$('about').onclick=about;$('quickList').onclick=()=>{category='全部';index()};$('quick').onclick=()=>{category='全部';index('map')};$('caseBtn').onclick=()=>study(selected);
+$('about').onclick=about;
+$('quickList').onclick=()=>{browse();entrance()};
+$('quick').onclick=()=>{category='全部';index()};
+$('openChart').onclick=()=>{category='全部';index('map')};
+$('caseBtn').onclick=()=>study(selected);
 $('modeUI').addEventListener('pointerdown',e=>e.stopPropagation());
 $('inside').hidden=true;
 $('peek').onclick=()=>zoom(true);
 $('back').onclick=()=>macro?zoom(false):stage==='fan'?home():retreat();
 $('prev').onclick=()=>jump(selected-1);$('nextStar').onclick=()=>jump(selected+1);
-$('home').onclick=$('galaxy').onclick=home;$('works').onclick=$('quickList').onclick;$('skip').onclick=browse;
+$('home').onclick=$('galaxy').onclick=home;$('works').onclick=$('quick').onclick;$('skip').onclick=browse;
 $('caption').onclick=$('step').onclick=()=>stage==='home'?start():stage==='unfold'?finishWings():choose(selected,true);
 $('left').onclick=()=>choose(selected-1);$('right').onclick=()=>choose(selected+1);
 function move(dir){
@@ -1713,14 +1866,27 @@ function move(dir){
   else if(!macro)jump(selected+1);
  }
 }
-let last=0,drag=null,swiped=false,total=0;
+let drag=null,swiped=false,wheelTime=-Infinity,wheelSum=0,wheelStep=-Infinity,wheelLast=0,wheelLocked=false;
 addEventListener('wheel',e=>{
- if(e.ctrlKey||modal||e.target.closest('#cinema'))return;
- if(e.target.closest('article')){let el=document.querySelector('article');if(el.scrollHeight>el.clientHeight+1&&((e.deltaY>0&&el.scrollTop+el.clientHeight<el.scrollHeight-1)||(e.deltaY<0&&el.scrollTop>1)))return}
- e.preventDefault();let v=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
- let now=performance.now();if(stage==='orbit'){if(v<-15&&now-last>240)home();else if(v>2&&arrival===1)velocity=Math.min(5,velocity+v/170);return}if(now-last<325||stage==='isolate')return;
- if(Math.sign(v)!==Math.sign(total))total=0;total+=e.deltaMode?v*30:v;
- if(Math.abs(total)>=20){last=now;move(Math.sign(total));total=0}
+ if(e.ctrlKey||e.metaKey||modal||e.target.closest('#cinema,select')||drag)return;
+ const article=e.target.closest('article');
+ if(article&&article.scrollHeight>article.clientHeight+1)return;
+ const raw=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+ if(!raw)return;
+ e.preventDefault();
+ const v=raw*(e.deltaMode===1?24:e.deltaMode===2?H:1),now=performance.now();
+ const gap=now-wheelTime,reversed=v*wheelLast<0;
+ // One snap per trackpad impulse, including inertial tails. Keep ordinary wheel notches responsive.
+ if(gap>153||reversed||gap>55&&Math.abs(v)>=55&&Math.abs(v)>Math.abs(wheelLast)*1.8){
+  wheelLocked=false;wheelSum=0
+ }
+ const notch=Number.isInteger(raw)&&Math.abs(v)>=75&&v===wheelLast&&now-wheelStep>220;
+ wheelLast=v;wheelTime=now;
+ if(stage==='isolate'||stage==='returning'||wheelLocked&&!notch)return;
+ wheelSum+=v;
+ if(Math.abs(wheelSum)<28||now-wheelStep<115&&!reversed)return;
+ wheelLocked=true;wheelStep=now;wheelSum=0;
+ move(Math.sign(v))
 },{passive:false});
 addEventListener('keydown',e=>{
  if(document.fullscreenElement||e.target.closest('#cinema')&&e.key!=='Escape')return;if(e.key==='Escape'){if(modal)return;else if(macro)zoom(false);else if(stage==='detail'||stage==='isolate')retreat();else home();return}
@@ -1731,15 +1897,65 @@ addEventListener('keydown',e=>{
  if(e.target.matches('button,a'))return;
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(stage==='fan')choose(selected,true);else if(stage==='unfold')finishWings();else if(stage==='orbit')browse();else if(stage==='home')start()}
 });
-addEventListener('pointerdown',e=>{swiped=false;if(macro&&selected===9&&!modal&&e.target.closest('#world'))candyGrab(e);if(!modal&&!e.target.closest('#cinema')&&e.target.closest('#world'))drag=[e.clientX,e.clientY,tx,ty]});
-addEventListener('pointermove',e=>{if(modal)return;if(drag){let dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(candyDrag){if(Math.hypot(dx,dy)>5)swiped=true;candyTurn(e);return}if(Math.hypot(dx,dy)>8)swiped=true;tx=Math.max(-1,Math.min(1,drag[2]-dx/180));ty=Math.max(-1,Math.min(1,drag[3]-dy/180))}
- else if(e.pointerType==='mouse'){tx=e.clientX/W*2-1;ty=e.clientY/H*2-1}});
-addEventListener('pointerup',e=>{if(candyDrag){candyDrag=null;drag=null;return}if(!drag)return;let dx=drag[0]-e.clientX,dy=drag[1]-e.clientY;drag=null;
- if(Math.max(Math.abs(dx),Math.abs(dy))>32){swiped=true;
- if(Math.abs(dx)>Math.abs(dy)){if(stage==='fan')choose(selected+Math.sign(dx));else if(stage==='detail'&&!macro)jump(selected+Math.sign(dx))}
- else move(Math.sign(dy))}});
-addEventListener('pointercancel',()=>{drag=null;candyDrag=null});
-addEventListener('click',e=>{if(swiped&&e.detail){e.preventDefault();e.stopImmediatePropagation();return}if(macro&&!modal&&e.target.closest('#world'))zoom(innerView)},true);
+function track(e){
+ if(!drag||drag.pointer!==e.pointerId||modal)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.axis&&Math.hypot(dx,dy)>8){
+  drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';swiped=true;
+  if(stage==='fan'&&drag.axis==='x'){drag.sliding=true;enter=false}
+  try{$('world').setPointerCapture(e.pointerId)}catch{}
+ }
+ if(candyDrag){candyTurn(e);return}
+ if(drag.sliding){
+  const dt=Math.max(1,e.timeStamp-drag.time);
+  if(dt>=8){drag.speed=(drag.last-e.clientX)/dt;drag.last=e.clientX;drag.time=e.timeStamp}
+  position=drag.from-Math.max(-2.9,Math.min(2.9,dx/drag.stride));
+  lastView='';return
+ }
+ if(stage==='home'||stage==='orbit'){
+  tx=Math.max(-1,Math.min(1,drag.tx-dx/180));ty=Math.max(-1,Math.min(1,drag.ty-dy/180))
+ }
+}
+addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ swiped=false;
+ if(modal||!e.target.closest('#world')||e.target.closest('#cinema,article,a,button:not(.point):not(#caption)'))return;
+ if(macro&&selected===9)candyGrab(e);
+ drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,last:e.clientX,time:e.timeStamp,speed:0,from:position,
+  stride:Math.max(120,Math.min(M?.49*W:.212*W,.438*H)),sliding:false}
+});
+addEventListener('pointermove',e=>{
+ if(modal||!e.isPrimary)return;
+ if(drag)track(e);
+ else if(e.pointerType==='mouse'&&!reduce){tx=e.clientX/W*2-1;ty=e.clientY/H*2-1}
+});
+addEventListener('pointerup',e=>{
+ if(!drag||drag.pointer!==e.pointerId)return;
+ const wasCandy=!!candyDrag;
+ const dx=drag.x-e.clientX,dy=drag.y-e.clientY;
+ if(!drag.axis&&Math.hypot(dx,dy)>8)track(e);
+ const g=drag;drag=null;candyDrag=null;
+ if(wasCandy||modal)return;
+ if(g.sliding&&stage==='fan'){
+  const speed=e.timeStamp-g.time>97?0:g.speed;
+  const travel=dx/g.stride;
+  let to=Math.round(g.from+travel+Math.max(-.44,Math.min(.44,speed*.26)));
+  if(Math.abs(dx)>Math.min(65,g.stride*.25)||Math.abs(speed)>.49){
+   if(to===Math.round(g.from)&&speed*travel>=0)to+=Math.sign(dx)
+  }
+  choose(to);return
+ }
+ if(Math.max(Math.abs(dx),Math.abs(dy))>36){
+  if(Math.abs(dx)>Math.abs(dy)){if(stage==='detail'&&!macro)jump(selected+Math.sign(dx))}
+  else if(!macro)move(Math.sign(dy))
+ }
+});
+function cancelDrag(){drag=null;candyDrag=null;swiped=false}
+addEventListener('pointercancel',cancelDrag);addEventListener('blur',cancelDrag);
+addEventListener('click',e=>{
+ if(swiped&&e.detail){swiped=false;e.preventDefault();e.stopImmediatePropagation();return}
+ if(macro&&!modal&&e.target.closest('#world'))zoom(innerView)
+},true);
 document.addEventListener('visibilitychange',()=>{prevTime=performance.now()});addEventListener('resize',size);history.scrollRestoration='manual';
 let job=null;
 function loadPlanets(){
@@ -1762,15 +1978,8 @@ Promise.all([skyImage.decode(),gasImage.decode(),Promise.allSettled([scalesPhoto
   if(sky.isConnected){space=makeCPU(sky);lastView=''}
  });
 
- if(location.hash==='#astra'){jump(1);browse();choose(1,true)}
- if(location.hash==='#museum'){jump(4);browse();choose(4,true)}
- if(location.hash==='#fireworks'){jump(0);browse();choose(0,true)}
- if(location.hash==='#cats'){jump(5);browse();choose(5,true)}
- if(location.hash==='#rustshore'){jump(8);browse();choose(8,true)}
- if(location.hash==='#chirp'){jump(3);browse();choose(3,true)}
- if(['#apple-candy-shop','#apple-model'].includes(location.hash)){
-  jump(9);browse();if(location.hash==='#apple-model'){focus=loupe=1;setStage('detail');zoom(true)}
- }
+ if(stage==='home'&&!modal)applyAddress();
+ addEventListener('hashchange',applyAddress);
  requestAnimationFrame(frame);
  setTimeout(loadPlanets,1100);
 }).catch(()=>{$('wait').style.display='grid';$('wait').hidden=false;$('wait').textContent='星空资源未加载，请刷新重试'});
