@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#020415"><link rel="preload" href="assets/20.webp" as="image" fetchpriority="high"><link rel="preload" href="assets/19.webp" as="image"><title>淮安 · 万象之间 | PORTAL</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="preload" as="font" type="font/woff" href="assets/portal-display.woff" crossorigin><meta name="theme-color" content="#020415"><link rel="preload" href="assets/20.webp" as="image" fetchpriority="high"><link rel="preload" href="assets/19.webp" as="image"><title>万象之间 · 淮安的交互作品集</title>
+<meta name="description" content="淮安的产品与交互设计作品集。随蝴蝶穿过星云，在十颗星球上体验滑雪、翻阅家人往事、点亮新年烟花，或读一篇设计手记。">
 <style>
-*{box-sizing:border-box}html{background:#020411;color:#fff;scrollbar-width:none}::-webkit-scrollbar{display:none}body{margin:0;height:100%;overflow:hidden;font:14px/1.6 Arial,"PingFang SC","Microsoft YaHei",sans-serif;--edge:4.4vw;--serif:"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif}button,a{padding:0;background:none;border:0;color:inherit;cursor:pointer;text-decoration:none;font:inherit;touch-action:manipulation}button:hover,a:hover{color:#b5edff}button:focus-visible,a:focus-visible{outline:1px solid cyan;outline-offset:6px}svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}#world,canvas,.layer,.cover{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}#world{touch-action:none;user-select:none;background:#020314;cursor:grab}#world:active{cursor:grabbing}canvas,.layer{pointer-events:none}.layer button,.layer a{pointer-events:auto}#sky,#tall{filter:saturate(1.065) contrast(1.025);position:absolute;transform:translate(-50%,-50%);max-width:none;pointer-events:none}#shade{background:linear-gradient(180deg,#02051a99,transparent 15%,transparent 81%,#010416b8),radial-gradient(ellipse at center,transparent 35%,#00031a2b)}
+*{box-sizing:border-box}html{background:#020411;color:#fff;scrollbar-width:none}::-webkit-scrollbar{display:none}body{margin:0;height:100%;overflow:hidden;font:14px/1.6 Arial,"PingFang SC","Microsoft YaHei",sans-serif;--edge:4.4vw;--serif:"Portal Display","Songti SC","STSong","Noto Serif CJK SC",SimSun,serif}button,a{padding:0;background:none;border:0;color:inherit;cursor:pointer;text-decoration:none;font:inherit;touch-action:manipulation}button:hover,a:hover{color:#b5edff}button:focus-visible,a:focus-visible{outline:1px solid cyan;outline-offset:6px}svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}#world,canvas,.layer,.cover{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}#world{touch-action:none;user-select:none;background:#020314;cursor:grab}#world:active{cursor:grabbing}canvas,.layer{pointer-events:none}.layer button,.layer a{pointer-events:auto}#sky,#tall{filter:saturate(1.065) contrast(1.025);position:absolute;transform:translate(-50%,-50%);max-width:none;pointer-events:none}#shade{background:linear-gradient(180deg,#02051a99,transparent 15%,transparent 81%,#010416b8),radial-gradient(ellipse at center,transparent 35%,#00031a2b)}
 header,footer{position:fixed;z-index:4;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:4vh}footer{bottom:4vh}header>*,footer>*{pointer-events:auto}nav,.brand,.row{display:flex;align-items:center;gap:clamp(18px,3.1vw,52px)}.brand{font:500 19px Georgia;letter-spacing:.23em;gap:10px}.brand svg{width:41px;height:41px}nav button{letter-spacing:.2em;position:relative;padding:8px 0;font-size:13px}nav .on:after{content:'';position:absolute;bottom:0;left:0;right:3px;height:1px;background:#bdeaff;box-shadow:0 0 5px #caeaff}.fine{font:11px/1.7 Arial,sans-serif;letter-spacing:.26em;color:#dae7ff}.hero{position:absolute;top:15.25%;left:7%;text-shadow:0 2px 25px #02041b}h1,h2,h3,p{margin:0;font-weight:400}h1{margin:5px 0 9px -.05em;font:400 clamp(36px,min(5.25vw,8vh),110px)/1.4 var(--serif);letter-spacing:.17em}#intro{background:radial-gradient(ellipse 31% 14% at 19% 31%,#01031873,transparent)}#intro .fine{letter-spacing:.3em}.hero .by{letter-spacing:.23em;color:#e0eafc;font-size:13px}.circle{width:46px;height:46px;display:grid;place-items:center;border:1px solid #d4eaff69;background:#050a254a;backdrop-filter:blur(12px);border-radius:50%;transition:.25s}.circle:hover{background:#f3fbff23;border-color:#fff;transform:scale(1.06)}
 #step{display:flex;align-items:center;gap:15px;letter-spacing:.16em;font-size:13px;text-shadow:0 1px 8px #000}#step svg{animation:drift 2.6s ease-in-out infinite}@keyframes drift{50%{translate:0 4px}}#scale{position:relative;width:94px;height:1px;background:#e1eaff55}#scale b{display:block;height:1px;background:#fff;box-shadow:0 0 6px #dff}#read{gap:14px;text-shadow:0 1px 6px black}.point{position:absolute;top:0;left:0;border-radius:50%;display:grid;place-items:center;will-change:transform}.point span{position:absolute;top:calc(100% + 7px);white-space:nowrap;font-size:14px;letter-spacing:.13em;text-shadow:0 1px 3px #000,0 1px 5px #000,0 0 7px #000,0 0 14px #000}.point:hover span,.point:focus-visible span{opacity:1!important}.point:hover:after,.point:focus-visible:after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid #f2feff88}
 #detail{display:flex;align-items:center;padding-left:9%}article{width:32vw;max-width:520px;text-shadow:0 1px 6px #020311}h2{font:400 clamp(34px,4.2vw,90px)/1.45 var(--serif);letter-spacing:.08em;margin:12px 0 20px}article p,.about p{color:#dde4f4;font-size:clamp(14px,1.09vw,19px);line-height:2;letter-spacing:.055em}#tags{display:flex;gap:1em;color:#b5c3de;font-size:12px;letter-spacing:.09em;margin:24px 0 36px}.cta{display:inline-flex;align-items:center;gap:32px;background:#f0f6ff;color:#081125;border-radius:36px;padding:13px 24px;letter-spacing:.15em}.cta:hover{color:#0c3270;background:#c8f3ff}.cta svg{width:18px}.row.tight{gap:14px}#peek{position:absolute;right:6%;bottom:17%}.cover{z-index:5;background:#02051bea;backdrop-filter:blur(18px);display:grid;align-content:center;justify-items:center}.dismiss{position:absolute;right:var(--edge);top:4vh}.cover h2{font-size:clamp(28px,3vw,58px)}.about{max-width:560px;width:80vw}.about p{margin-bottom:30px}.cover[hidden],[hidden]{display:none!important}.clear header,.clear footer,.clear section,.clear #pins{display:none}#wait{z-index:8;transition:opacity .4s;pointer-events:none}
@@ -175,34 +176,75 @@ button:focus-visible,a:focus-visible{outline:2px solid #addefe;outline-offset:4p
 .candy-focus #world:after{content:"拖动旋转　·　点击返回";z-index:4;position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);letter-spacing:.14em;font-size:13px;opacity:.76;pointer-events:none}
 @media(max-width:720px){.candy-focus #world:after{bottom:12vh;white-space:nowrap}}
 </style>
-<meta name="description" content="淮安的交互作品集。穿过蝴蝶星云，探索十颗作品星球，体验游戏、互动影像和记忆叙事。">
-<link rel="stylesheet" href="portal.css?v=40"></head>
+
+<link rel="stylesheet" href="portal.css?v=41"></head>
 <body data-stage="home"><svg style="display:none"><defs><symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol><symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol></defs></svg>
 <main id="world"><div id="dawn" aria-hidden="true"></div><canvas id="skyfield" aria-hidden="true"></canvas><div id="shade" class="layer"></div><canvas id="dust" aria-hidden="true"></canvas><div id="deepSky" class="layer" aria-hidden="true"></div><canvas id="glass" aria-hidden="true"></canvas><canvas id="lights" aria-hidden="true"></canvas><section id="intro" class="layer"><div class="hero">
-<div class="fine"><span class="polaris" aria-hidden="true"></span>HUAI’AN <i></i> PRODUCT &amp; INTERACTION</div>
-<h1><span>万</span><span>象</span><span>之</span><span>间</span>
-<svg class="orbitSign" viewBox="0 0 510 150" fill="none" aria-hidden="true">
- <defs><linearGradient id="trail"><stop stop-color="#91ddff" stop-opacity=".4"/><stop offset=".18" stop-color="#dfffff"/><stop offset=".38" stop-color="#9ba8ff" stop-opacity="0"/><stop offset=".68" stop-color="#baadff" stop-opacity="0"/><stop offset=".89" stop-color="#ffe8cd"/><stop offset="1" stop-color="#ddcbff" stop-opacity=".26"/></linearGradient></defs>
- <path stroke="url(#trail)" stroke-width=".88" d="M98 65C-160 191 146 140 269 101S593 -24 415 18C376 27 308 46 225 71"/>
- <path stroke="url(#trail)" stroke-width=".5" d="M72 77Q-105 184 249 106T444 14"/>
- <g class="starMark"><path fill="#fff6e8" d="M448 4q1.5 9 10 10-8.5 1-10 10-1-9-10-10 9-1 10-10Z"/><circle fill="#faeaff" cx="437" cy="8" r="1.6"/></g>
-</svg></h1>
-<p class="by">我是淮安，喜欢把想法变成可以走进去的世界。</p>
-<div class="actions"><button class="cta" id="quickList">探索星球 <svg aria-hidden="true"><use href="#next"/></svg></button>
-<button id="quick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>作品索引</button></div></div></section><button hidden id="starHeart" aria-label="让蝴蝶展翅"><span>轻触展翅</span></button><div id="pins" class="layer" role="group" aria-label="作品星球"></div>
-<section class="layer" id="orbit" hidden><div class="fine">ORBIT　 /　 10 WORKS</div><button id="pauseOrbit">暂停公转</button><button id="skip">跳过公转 <svg><use href="#next"/></svg></button></section>
+<div class="fine" id="signature"><span class="polaris" aria-hidden="true"></span><b>淮安</b><i></i>产品与交互设计</div>
+<h1 aria-label="万象之间"><span class="sr">万象之间</span><svg class="scriptTitle" viewBox="0 0 469 113" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="nacre" x1="0" x2=".26" y1=".06" y2="1">
+   <stop stop-color="#fff0d9"/><stop offset=".27" stop-color="#fffdfc"/><stop offset=".54" stop-color="#eaf6ff"/><stop offset=".83" stop-color="#b9dcff"/><stop offset="1" stop-color="#f5e3ff"/>
+  </linearGradient>
+  <linearGradient id="daybreak">
+   <stop stop-color="#98ceff" stop-opacity="0"/><stop offset=".12" stop-color="#c4efff"/><stop offset=".27" stop-color="#b3c2ff" stop-opacity=".14"/><stop offset=".51" stop-color="#e9f2ff" stop-opacity="0"/><stop offset=".8" stop-color="#f7b9c1" stop-opacity=".23"/><stop offset=".97" stop-color="#ffe4bd"/><stop offset="1" stop-color="#ffce8c" stop-opacity=".03"/>
+  </linearGradient>
+  <path id="glint41" d="M0 -10Q.5 -.6 8.2 0Q.5 .55 0 10Q-.5 .6 -8.2 0Q-.55 -.6 0 -10Z"/>
+ </defs>
+ <g class="wake" fill="none" stroke="url(#daybreak)">
+  <path stroke-width=".56" d="M92 58C-7 92 -67 125 50 107S368 42 431 20Q506 -3 412 14"/>
+  <path stroke-width=".35" d="M48 77C-75 131 21 133 177 82M309 55Q531 -16 403 7"/>
+ </g>
+ <g fill="url(#nacre)" class="ideograms" stroke="none">
+  <g class="ink">
+   <path d="M2 17Q27 18.4 89 15.7L96 8.4 106.6 16.4Q107 18 102.4 18.1L3.3 19.8Z"/>
+   <path d="M43.7 18.1 55.9 19.7 51.6 22.6C49.1 61.5 28.9 91.5 1.1 103.7L.7 102.6C29.8 84.4 42.9 51.6 43.7 18.1Z"/>
+   <path d="M44 44 81.4 42.8 85.6 38.1 94.8 45 90.1 47.6Q87.2 82.3 80.1 95.1Q75.3 103.4 62.6 104.5C62.2 99 57.4 98.2 43.7 94L44 92.9C55 94.6 63.8 96.3 66.9 95.7C77.5 93.9 79.1 71.1 82.3 45L44.2 46.4Z"/>
+  </g>
+  <g class="ink"><g transform="translate(117 0)">
+   <path d="M39 2.1 49.4 6.5 44.5 7.8Q28 29 4 37.1L3.6 36Q27.4 23.1 39 2.1Z"/>
+   <path d="M34.3 14 63.6 12.7 68.4 8.5 77.2 15 72.1 16.4 54.4 30.7 51 30.7 64 14.9 33 16.1Z"/>
+   <path fill-rule="evenodd" d="M19 26 26.7 29Q43.9 29.3 80.2 28L84.1 23.8 92.4 29.7 88.7 32.2 89 48.2 81.8 50.8 81.8 46.9 26.1 48.3 26.1 50.3 19 52.6ZM26.1 31.1 26.1 46.3 81.8 44.8 81.8 30Z"/>
+   <path d="M49.9 30 57.3 30.2 57 46Q37 61 2.3 67.2L2.2 66.2Q31 58.5 49.3 45.8Z"/>
+   <path d="M40.3 52.6C63.6 65.9 71.9 107.8 45.8 107.5Q44.6 102.5 32.4 99.3L32.7 98Q49.8 100.9 52 97C59.3 85.7 50.9 64.7 39.3 53.2Z"/>
+   <path d="M47.4 59.5 51 64Q33.9 76 5.8 81.7L5.5 80.5Q32 72.2 47.4 59.5ZM53.1 70 56.9 76.9Q34.6 94 1 99L.6 98Q31.3 89.3 53.1 70Z"/>
+   <path d="M84.8 49.4 94 55.3 89.4 55.3 67.2 66.2 66.2 65Q78.8 56.5 84.8 49.4Z"/>
+   <path d="M58.1 46.8Q67 78 108.1 88.4L108 89.7Q101.8 90.6 99.3 96.7Q66.8 81.8 56.7 46.6Z"/>
+  </g></g>
+  <g class="ink"><g transform="translate(236 0)">
+   <path d="M39.7 5.4C51.8 8.6 64.4 16.4 58 23.7C52.1 29.2 52.2 16.1 39 6.3Z"/>
+   <path d="M12.3 36.8Q29.6 37.3 78.1 34.3L83.1 29.4 93.3 37.4 86.2 39.5Q65.8 62 28.2 84.2L26.5 83Q59.6 59.4 77.6 36.8L13.7 39.7Z"/>
+   <path d="M.2 97C27.5 63.1 38.6 89.6 74.9 92.2C98.7 94 123.2 90.9 130 88.3L130.3 89.5Q102.9 102.3 74 100C38.1 97 25.6 69.6 7.2 103.7L7.8 106.4Z"/>
+  </g></g>
+  <g class="ink"><g transform="translate(356 0)">
+   <path d="M14.6 4.8C26 8 36.7 14.8 31.8 21.9C26.5 28.1 25.7 16.1 14 5.6Z"/>
+   <path d="M10 28.9 21.9 31.5 17.8 34.3 17.4 103 9.6 106.3Q10.8 51.1 10 28.9Z"/>
+   <path d="M41.9 14.4Q57 14.2 93 12.8L97.6 8 107.1 15.2 102 18.4 102.3 94.7Q102.3 105.6 89.2 106.9C88.5 101.2 83.7 100.6 70.3 97.3L70.6 96Q94.3 98.9 94.4 94.2L94.3 15.1 43.3 17Z"/>
+   <path fill-rule="evenodd" d="M34.3 30.6 42.1 34.7 68.9 34 73.5 29.6 81.3 36.6 77.2 38.7 77.6 78.5 70.5 81.4 70.5 75.3 41.4 76.1 41.3 81.5 34.2 84.2ZM41.4 36.7 41.4 54.2 70.5 53.5 70.5 36ZM41.4 56.3 41.4 74 70.5 73.2 70.5 55.6Z"/>
+  </g></g>
+ </g>
+ <g class="sparks" stroke="none" fill="#fff2cd">
+  <use href="#glint41" transform="translate(1 99) scale(.73)"/><use href="#glint41" transform="translate(434 7.3) scale(1.03)"/>
+  <circle cx="421" cy="5" r="1"/><circle cx="441.5" cy="2.4" r=".7"/><circle cx="16" cy="92" r="1"/>
+ </g>
+</svg>
+</h1>
+<p class="by">在雪山转个弯，去书店翻一页往事。</p>
+<div class="actions"><button class="cta" id="quickList"><svg aria-hidden="true" class="papillon" viewBox="-15 -13 30 26" fill="currentColor" stroke="none"><path d="M-.8 1C-3-6.5-9.7-11.1-13.4-11.7C-14.8-6-12-1.4-6 .3C-13 1.6-9.9 7-7 8L-8 12Q-4 10-.8 1M.8 1C3-6.5 9.7-11.1 13.4-11.7C14.8-6 12-1.4 6 .3C13 1.6 9.9 7 7 8L8 12Q4 10 .8 1"/><path d="M0 5V-2L-3-6M0-2L3-6" fill="none" stroke="currentColor" stroke-width=".9"/></svg><span>随蝶启程</span><svg aria-hidden="true" class="takeoff"><use href="#next"/></svg></button>
+<button id="quick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>作品索引<sup aria-hidden="true">10</sup></button></div></div></section><button hidden id="starHeart" aria-label="让蝴蝶展翅"><span>点击展翅</span></button><div id="pins" class="layer" role="group" aria-label="作品星球"></div>
+<section class="layer" id="orbit" hidden><div class="fine"><span>十颗星球</span><i></i><span>十段旅程</span></div><button id="pauseOrbit">暂停公转</button><button id="skip">跳过公转 <svg><use href="#next"/></svg></button></section>
 <section class="layer" id="fan" hidden>
-<div class="mast fine">SELECTED WORKS</div>
-<div class="gesture" aria-hidden="true"><span class="desktop">滚轮或拖动切换</span><span class="touch">左右滑动切换</span></div>
+<div class="mast fine">作品星群</div>
+<div class="gesture" aria-hidden="true"><span class="desktop">滚动或拖动切换</span><span class="touch">左右滑动切换</span></div>
 <button id="caption" aria-label="查看当前作品详情"><h2 id="activeName" aria-live="polite" aria-atomic="true"></h2><span id="activeEn" class="fine"></span><span id="feature"></span></button>
 <div class="controller">
 <button id="left" class="circle" aria-label="上一件作品"><svg style="rotate:180deg"><use href="#next"/></svg></button>
-<div id="rail" aria-label="切换作品"></div>
+<div id="rail" role="group" aria-label="切换作品"></div>
 <button id="right" class="circle" aria-label="下一件作品"><svg><use href="#next"/></svg></button>
 </div>
 <div class="fine" id="count"></div>
 </section>
-<section class="layer" id="detail" hidden><article><div class="fine" id="en"></div><h2 id="title"></h2><p id="desc"></p><div id="tags"></div><div id="note"><div class="fine">互动方式</div><p id="tip"></p></div><a id="visit" class="cta" target="_blank" rel="noopener">进入作品 <svg style="rotate:-45deg"><use href="#next"/></svg></a><button id="caseBtn">设计过程　↗</button></article>
+<section class="layer" id="detail" hidden><article><div class="fine" id="en"></div><h2 id="title"></h2><p id="desc"></p><div id="tags"></div><div id="note"><div class="fine">试一试</div><p id="tip"></p></div><a id="visit" class="cta" target="_blank" rel="noopener">进入作品 <svg style="rotate:-45deg"><use href="#next"/></svg></a><button id="caseBtn">设计过程　↗</button></article>
 <button id="peek" class="circle" aria-label="放大观察星球" title="放大观察"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6m-1 3 6 6"/></svg></button></section><div id="cinema" hidden><div id="slot"></div><div id="filmTools"><span id="filmLabel"></span><span id="filmTime"></span>
 <button id="share" aria-label="复制此作品的分享链接"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-4.5-2 2-2a4.95 4.95 0 0 1 7 7l-3 3a5 5 0 0 1-7 0m4 0.5-2 2.5a4.95 4.95 0 0 1-7-7l3-3a5 5 0 0 1 7 0"/></svg><span>复制链接</span></button><button id="fitFilm" hidden>完整画面</button></div></div></main>
 <header><button class="brand" id="home" aria-label="返回首页"><svg viewBox="0 0 48 48"><g transform="rotate(-32 24 24)"><circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="25" ry="6.5"/><circle cx="39" cy="19" r="2.4" fill="white"/></g></svg>PORTAL</button>
@@ -221,7 +263,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #addefe;outline-offset:4p
 <div id="sweep"></div><div class="cover fine" id="wait" hidden>PORTAL</div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),data=[{"name": "万家灯火", "en": "SPRING FESTIVAL FIREWORKS", "desc": "十秒倒计时之后，十一幕新春祝福依次展开，也可以切换烟花类型，在夜空中自由燃放，收下属于自己的祝福画面。", "tags": ["烟花粒子", "节日仪式", "互动音画"], "file": "https://hanjiqi19-ux.github.io/spring-festival-fireworks/", "color": "#f4c682", "type": "新春烟花", "external": true}, {"name": "星海行运", "en": "CELESTIAL TRANSITS", "desc": "从黄道天球出发，探索真实恒星星表、出生星盘与人生行运，在连续镜头航行中建立我与宇宙的连接。占星解读仅供娱乐与反思。", "tags": ["真实星表", "出生星盘", "宇宙探索"], "file": "https://hanjiqi19-ux.github.io/Celestial-Transits/", "color": "#a8cfff", "type": "天文探索", "external": true}, {"name": "星愿", "en": "WISHES IN STARLIGHT", "desc": "选一个愿望，在星光里聆听肯定语、书写想法，完成每日练习与21天主题计划，将体验留在星光档案中。", "tags": ["肯定语", "每日练习", "情感交互"], "file": "projects/wishes.html", "color": "#e7b4f4", "type": "陪伴式工具"}, {"name": "每日夸夸鸡", "en": "APPLE CHIRP", "desc": "和会说话的苹果啾啾互动，摸摸小鸡、收获鼓励、保存今日夸夸海报。", "tags": ["角色互动", "语音陪伴", "治愈系"], "file": "projects/chick.html", "color": "#f6dfa0", "type": "萌宠互动"}, {"name": "未完成博物馆", "en": "MUSEUM OF UNFINISHED THINGS", "desc": "一座收藏未完成想法的微缩展馆。走过一幅幅留白的画框，重访搁置的手稿和还在生长的创意。", "tags": ["展馆概念", "网页交互", "空间叙事"], "file": "https://eloquent-twilight-264bfb.netlify.app/", "color": "#ead0ad", "type": "在线展馆", "external": true}, {"name": "校猫日记", "en": "CAMPUS CATS DIARY", "desc": "从校园里的一次偶遇开始，认识树荫下的小猫，翻开它们的日记，和同学们一起写下新的故事。", "tags": ["校园猫咪", "故事记录", "社区主题"], "file": "https://campus-cats-diary.netlify.app/", "color": "#bde0b9", "type": "在线网站", "external": true}, {"name": "雪线之上", "en": "SNOWLINE ACADEMY", "desc": "在采尔马特雪山开启滑雪学院之旅：从新手教学到高级竞技，练习犁式、平行转弯、搓雪与刻滑，还可以体验跳台与多人联机入口。", "tags": ["滑雪模拟", "第一人称", "多人联机"], "file": "https://hanjiqi19-ux.github.io/snowline-multiplaye/", "color": "#c7efff", "type": "运动模拟", "external": true}, {"name": "记忆书店", "en": "MEMORY BOOKSTORE", "desc": "一间为时光而留的书店。打开记忆之书，整理珍贵的往事、家庭故事与旧照片，让平凡生活中的美好片段有迹可循。", "tags": ["记忆档案", "适老体验", "情感叙事"], "file": "https://relaxed-caramel-eb3de0.netlify.app/#book-mine", "color": "#e7bd86", "type": "记忆与陪伴", "external": true},{"name":"垃圾岛求生指南","type":"生存游戏","tags":["资源循环","风暴预警","家园防守"],"file":"","color":"#f3af81","en":"RUSTSHORE","desc":"在漂浮的废弃物处理区，决定何时外出收集、何时带着零件回家。这里收录了系统设计和一段 2 分 56 秒游戏宣传片。"},{"name": "苹果糖小铺", "en": "APPLE CANDY SHOP", "desc": "森林里的小动物排着队，等你做一颗苹果糖。挑选苹果，裹上晶亮的糖衣，再撒上彩糖。跟着订单招待客人，也可以在自由制作里试试自己的配方。", "tags": ["模拟经营", "自由装饰", "手绘童话"], "type": "休闲游戏", "external": true, "file": "https://hanjiqi19-ux.github.io/apple-candy-shop/", "color": "#ff8077"}],local={},urls={},N=data.length,order=[4,6,3,2,1,0,5,7],sky=$('skyfield'),dust=$('dust'),glass=$('glass'),lights=$('lights'),planetContext=glass.getContext('webgl2',{failIfMajorPerformanceCaveat:true,alpha:true,premultipliedAlpha:false,antialias:false}),
+const $=id=>document.getElementById(id),data=[{"name": "万家灯火", "en": "SPRING FESTIVAL FIREWORKS", "desc": "十秒倒数，江面倒映出第一簇烟花。看完十一幕新春祝福，把夜空交给你，慢慢挑颜色、花形和绽放的时刻。", "tags": ["烟花粒子", "节日仪式", "互动音画"], "file": "https://hanjiqi19-ux.github.io/spring-festival-fireworks/", "color": "#f4c682", "type": "新春烟花", "external": true, "action": "去放烟花"}, {"name": "星海行运", "en": "CELESTIAL TRANSITS", "desc": "从自己的生日出发，在星座之间穿行，再把镜头推向一颗恒星。星星的位置来自真实星表，星盘和行运解读仅供娱乐与自我探索。", "tags": ["真实星表", "出生星盘", "宇宙探索"], "file": "https://hanjiqi19-ux.github.io/Celestial-Transits/", "color": "#a8cfff", "type": "天文探索", "external": true, "action": "打开星空"}, {"name": "星愿", "en": "WISHES IN STARLIGHT", "desc": "从今天最想做的一件小事写起。听一段引导，给自己留几句话。二十一天后，打开星光档案，重读第一天写下的愿望。", "tags": ["肯定语", "每日练习", "情感交互"], "file": "projects/wishes.html", "color": "#e7b4f4", "type": "陪伴式工具", "action": "写下心愿"}, {"name": "每日夸夸鸡", "en": "APPLE CHIRP", "desc": "头顶苹果的小鸡叫啾啾。挑一个话题，或把今天的小事讲给它听，看看它会怎么夸你。", "tags": ["角色互动", "语音陪伴", "海报生成"], "file": "projects/chick.html", "color": "#f6dfa0", "type": "萌宠互动", "action": "去找啾啾"}, {"name": "未完成博物馆", "en": "MUSEUM OF UNFINISHED THINGS", "desc": "一间为草稿留灯的展馆。走近留白的画框，翻看搁下的手稿，读一读作者在哪一步停了笔。", "tags": ["展馆概念", "网页交互", "空间叙事"], "file": "https://eloquent-twilight-264bfb.netlify.app/", "color": "#ead0ad", "type": "在线展馆", "external": true, "action": "走进展馆"}, {"name": "校猫日记", "en": "CAMPUS CATS DIARY", "desc": "同一只猫，可能有好几个名字。翻开它的日记，把你在树下遇见它的那几分钟，接在另一位同学的故事后面。", "tags": ["校园生活", "猫咪档案", "共同书写"], "file": "https://campus-cats-diary.netlify.app/", "color": "#bde0b9", "type": "在线网站", "external": true, "action": "翻开日记"}, {"name": "雪线之上", "en": "SNOWLINE ACADEMY", "desc": "站在采尔马特的雪道顶端，低头就能看到自己的雪板。从犁式减速到平行转弯，练熟之后，再去试试竞速和跳台。", "tags": ["第一视角", "滑雪教学", "竞速挑战"], "file": "https://hanjiqi19-ux.github.io/snowline-multiplaye/", "color": "#c7efff", "type": "运动模拟", "external": true, "action": "进入雪场"}, {"name": "记忆书店", "en": "MEMORY BOOKSTORE", "desc": "推开书店的窗，翻开家人的相册。放进一张老照片，记下那天有谁在场，再沿着家谱找回散落在不同人记忆里的片段。", "tags": ["记忆档案", "适老体验", "情感叙事"], "file": "https://relaxed-caramel-eb3de0.netlify.app/#book-mine", "color": "#e7bd86", "type": "记忆与陪伴", "external": true, "action": "推门进店"}, {"name": "垃圾岛求生指南", "type": "生存游戏", "tags": ["生存游戏", "资源管理", "家园防守"], "file": "", "color": "#f3af81", "en": "RUSTSHORE", "desc": "修补小屋还缺几块零件，岛上已经起风了。再往前走一点，还是趁看得清路，带着手里的物资回家？", "action": ""}, {"name": "苹果糖小铺", "en": "APPLE CANDY SHOP", "desc": "森林小铺开门了。挑一颗苹果，蘸上热糖浆，等糖壳变得透亮。按小动物的订单撒上彩糖，或在自由制作里试试自己的配方。", "tags": ["模拟经营", "自由装饰", "手绘童话"], "type": "休闲游戏", "external": true, "file": "https://hanjiqi19-ux.github.io/apple-candy-shop/", "color": "#ff8077", "action": "开门营业"}],local={},urls={},N=data.length,order=[4,6,3,2,1,0,5,7],sky=$('skyfield'),dust=$('dust'),glass=$('glass'),lights=$('lights'),planetContext=glass.getContext('webgl2',{failIfMajorPerformanceCaveat:true,alpha:true,premultipliedAlpha:false,antialias:false}),
  noAccelerator=!!softwareGL(planetContext),
  d=dust.getContext('2d',{willReadFrequently:noAccelerator}),c=lights.getContext('2d',{willReadFrequently:noAccelerator}),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=x=>Math.min(1,Math.max(0,x)),lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{let u=clamp((x-a)/(b-a));return u*u*(3-2*u)},pad=n=>String(n).padStart(2,'0');
@@ -229,18 +271,19 @@ let original=location.hash==='#original';
 $('original').onclick=()=>{original=!original;syncAddress()};
 // 每一项依次为分类、短标题、设计问题、关键决策、迭代路径、下一轮验证
 const cases=[
-['互动影像','让每个人都能掌控烟花的节奏','一场编排好的烟花秀，观众什么时候能成为放烟花的人？','倒计时负责建立共同期待。进入自由燃放后，点击位置决定烟花出现在哪里，水面倒影把操作和场景联系起来。','从单次爆炸到连续祝福，再把城市灯火、烟花和倒影放进同一片夜色。','在手机横竖屏分别试一次连续点按，观察烟花密集时祝福文字是否仍能读清。'],
-['空间探索','从出生日期出发，找到自己的星空','几万颗恒星构成的空间里，新访客该从哪里开始？','用出生日期建立个人入口。先让人找到熟悉的星座，再沿恒星和行星逐步深入。星表用于定位，行运内容用于娱乐与反思。','从星座总览到单星定位，再把相位、宫位和行星拆为不同观察角度，让一次操作只回答一个问题。','请首次使用者找到一颗感兴趣的星，再回到总览。记录迷路的位置，尤其是镜头移动结束的瞬间。'],
-['情感工具','给明天的自己留一条线索','许下一个很大的愿望后，第二天该做什么？','把愿望缩小为每天可以完成的一次聆听或书写。档案保留每次练习，让人能回看自己当时在想什么。','从单次写愿望扩展到冥想引导、每日练习和 21 天计划。','比较愿望原文和上次练习两种回访入口，观察哪种更容易让人继续写下去。'],
-['情感工具','把一句鼓励变成一次回应','同一句夸奖，怎样让它听起来像是对我说的？','让抚摸小鸡先触发动作，再配上语音。文字承担信息，角色的声音和神态表达情绪，海报留住这段互动。','从静态角色到动作反馈，再为苹果啾啾加上声音。','在静音和开声音两种环境中，分别观察用户能否理解小鸡的回应。'],
-['空间探索','为搁置的想法留一间展厅','未完成的项目，除了继续做和丢掉，还有没有第三种去处？','把手稿当成展品，用画框、展厅和留白组织内容，让访客有机会看到一个念头停下来的地方。','把以结果为中心的作品展示，改写为可以随时回来翻看的创意收藏。','试着让创作者隔一周回来看，观察哪种提示能帮助他们找回当时的思路。'],
-['记忆叙事','让一次校园偶遇变成共同记录','不同的人遇到同一只猫，怎样把分散的故事串起来？','围绕猫的身份安排记录。先认出猫，再读其他人的日记，找到自己的偶遇在这段故事中的位置。','由单张猫咪照片延伸到个体档案和多人共同书写的故事。','请两位同学分别辨认两只外形相似的猫，看看还缺少哪些辨认线索。'],
-['游戏系统','第一次滑雪，怎样知道自己在加速？','第一次进入雪场的人要同时学会转弯、减速和看路。速度过快时，他们往往来不及分清是哪一步出了问题。','先在教学道练习控制方向，竞技时再加入路线和避让判断。近处雪粒表现速度，前方旗门给出方向，远处雪山让人判断自己在往哪里走。','从基础滑行到加入摔倒恢复和跳台，再尝试用雪板带起的雪雾强化转弯反馈。视频里可以看到第一人称滑行和第三人称跟随视角下的转弯与避障。','让初次体验者在不看速度表时完成一次加速和减速。记录首次转弯前的犹豫和撞上障碍后的恢复时间。'],
-['记忆叙事','从一张旧照片开始，慢慢写成一本书','面对空白输入框，如何让长辈愿意讲出第一段往事？','以熟悉的书页和窗户为入口。从一张照片或一位家人开始，再用家人簿和族谱把片段联系起来。','从记录单篇故事到按家人组织。把开窗动作放回书店首页，让窗外暖光给出进入空间的反馈。','邀请长辈在没有口头提示时找到一位家人并重读旧事，记录文字辨认和返回路径上的困难。'],
-['游戏系统','风暴来临前，还要不要多走一步？','海上废弃物处理区里，如何让捡一块零件也成为有风险的选择？','安全的破屋提供工作台，远处废墟藏着更多资源。沙尘暴把回程时间变成成本，机械伙伴则让玩家有机会改变采集方式。','从垃圾滩和临时庇护所扩展到工具制作、温室与家园防守。本页展示宣传片和系统设计。','观察玩家第一次主动放弃远处物资的时刻，判断风暴预警和安全距离是否易懂。']
+["互动影像", "亲手点亮新年的第一簇烟花", "一场排好顺序的烟花秀，什么时候把夜空交给观众？", "我把倒数和祝福留给大家一起看。最后一幕过后，你点在哪里，烟花就开在哪里，江面也跟着亮起来。", "最早只能放一朵烟花。后来我把祝福编成十一幕，又给江岸加上灯火，让两次绽放之间也有景可看。", "在手机上接连点亮一片烟花，祝福还能读清吗？我想在横屏和竖屏上各试一次。"],
+["空间探索", "你出生的那天，星星在哪里？", "面对几万颗恒星，人会先找哪一颗？", "我把生日放在入口。人往往记得自己的星座，可以顺着熟悉的名字找到一颗星。星表负责定位，行运解读仅供娱乐。", "早期只能看星座全景。我把镜头拉近到单颗恒星，又把行星、宫位和相位分开，让人一次只看一种关系。", "请第一次打开星图的人找到一颗喜欢的星，再回到全景。镜头停下时，他们还认得来时的方向吗？"],
+["情感工具", "二十一天后，再读今天的愿望", "许下一个很大的愿望后，第二天该做什么？", "每天只要挑一件小事做。可以听一段引导，也可以写几句话。练习结束后，文字会留在星光档案里。", "我把一次许愿延长成二十一天的练习，每次回来都可以接着写。", "第二天打开页面，看到最初的愿望和看到昨天的记录，哪一个更让人想继续写？"],
+["情感工具", "摸摸它，听一句只说给你的夸奖", "一句夸奖，怎样听起来像是专门说给我的？", "摸摸啾啾，它先动一下，再开口夸你。关着声音也能读到那句话，喜欢的话还可以留一张海报。", "一开始，啾啾只是一张图。我先给它加上被摸到时的动作，再配上声音，让手指碰到它的那一刻有回应。", "静音时，能看出它在回应哪一次触摸吗？开着声音时，动作和第一句话能不能对上？"],
+["空间探索", "有些想法，值得停在半途", "一个项目暂时做不下去了，怎样把当时的思路也保存下来？", "我把草稿放进画框。画框里的空白保留下来，走近才读到作者停笔时在想什么。", "展厅里除了手稿，我还给每一件作品留了写说明的位置。下次回来，可以从卡住的那一步接着想。", "隔一周重看草稿，作者会先找当时留下的哪条线索？"],
+["记忆叙事", "你遇见的猫，也在别人的日记里", "今天在树下遇到的猫，会不会就是昨天别人写的那一只？", "我把同一只猫的日记放在一起。先认出猫，就能读到另一个人笔下的它，再接着写今天的偶遇。", "起初一张照片只对应一次相遇。有了猫咪档案，同学们拍下的不同时刻可以连成一个故事。", "请两位同学辨认两只长得很像的猫，看看他们会依靠花纹、地点，还是别的线索。"],
+["游戏系统", "穿过旗门，滑过第一道弯", "一个新手刚学会转弯，又要看路，又要减速。要让他先看哪里？", "我让近处的雪粒提示速度，前方的旗门标出路线，远处的山峰留作方向参照。先在教学道练转弯，再去赛道上避让。", "摔倒后可以自己爬起来，接着滑完这段雪道。我还给转弯加了雪雾，让雪板压过雪面的力道看得见。", "挡住速度表，第一次滑雪的人能感觉到自己正在加速吗？我想看看他们会在第几道旗门前主动刹车。"],
+["记忆叙事", "从一张旧照片，翻出一家人的故事", "面对空白的一页，怎么请长辈讲起往事？", "我想从一句家常话开始。翻到一张旧照片，问问身边的人，那天还有谁在场？再把故事放回家人簿，沿着家谱慢慢读。", "起初，故事一篇篇分开放。后来我把它们按家人归在一起，把开窗也移回首页，让人一推窗就走进书店。", "隔一段时间回来，不用别人提示，长辈还能自己找到想读的那一页吗？"],
+["游戏系统", "风暴将至，还要再捡一块零件吗？", "前面还有一件能用的零件。怎样让人决定要不要再走几步？", "我把工作台留在破屋里，把稀缺零件放到远处。警报一响，玩家得估计还能走多远，给回家留出时间。", "给小屋添了工作台和温室，也加上了家园防守。每趟出门前，都得想一想家里还缺什么。", "我想观察玩家第一次决定掉头的瞬间。是听到了风暴警报，看见了天色，还是算了算回家的路？"],
+["游戏系统", "给下一位小客人，做一颗苹果糖", "一块手机屏幕，怎么放下订单、工具和一整颗等待装饰的苹果？", "我把小动物和订单留在柜台上方，把下面的木桌让给双手。忙着蘸糖时，抬眼就能核对客人要的口味。", "最初只能交付一整颗苹果。后来可以切块装杯、挤上奶油，做完还能临时再添一勺配料。", "第一次开店的人会去哪里拿配料？做到哪一步，他们觉得这份糖可以交给客人了？"]
 ];
-cases.push(['游戏系统','把一颗苹果做成客人想要的礼物','一张小小的手机屏幕，要怎样同时放下订单、工具和一整颗等待装饰的苹果？','把小动物和订单留在柜台上方，把操作留给下方的木桌。制作时，抬眼就能核对客人的要求。','从整颗苹果蘸糖开始，逐步加入切块装杯、挤奶油和自由装饰。做完可以直接交给客人，也可以继续加配料。','观察第一次进店的玩家能否独立完成一单，尤其留意他们在哪里寻找配料、何时判断可以交付。']);
-const featured=[6,1,7,8],sequence=[...featured,9,0,5,4,2,3],slugs=['fireworks','astra','wishes','chirp','museum','cats','snowline','bookstore','rustshore','apple-candy-shop'];
+const featured=[6,1,7,8],sequence=data.map((_,i)=>(i+6)%data.length),slugs=['fireworks','astra','wishes','chirp','museum','cats','snowline','bookstore','rustshore','apple-candy-shop'];
+const numberOf=i=>sequence.indexOf(i)+1;
 const icons=['M12 2v6m0 8v6M2 12h6m8 0h6M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4','M3 16l4-9 7 4 6-7-2 13-9 3-6-4M7 7l2 13 5-9 4 6','M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z','M4 14a8 8 0 1 0 16 0c0-11-16-11-16 0M8 12h.1M16 12h.1M10 15l2 2 2-2zM12 6q0-4 4-4','M2 8l10-6 10 6ZM5 11v7m7-7v7m7-7v7M2 21h20','M3 4l6 4h6l6-4v12q-9 9-18 0ZM8 13h.1M16 13h.1M11 16h2','M1 20L10 4l5 9 3-5 5 12ZM6 11l4 2 3-3M15 13l2 4','M2 5q5-2 10 2 5-4 10-2v15q-5-2-10 1-5-3-10-1ZM12 7v14','M3 17l4-7 5 3 4-8 5 12M2 20q3-2 6 0t6 0 7 0M5 9V4h5L5 6'];
 icons.push('M12 7C3 2 1 14 7 20Q9 22 12 20Q15 22 17 20C23 14 21 2 12 7ZM12 7Q12 2 17 2Q17 6 12 7M8 10Q6 11 7 14');
 function glyph(i){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[i]+'"/></svg>'}
@@ -429,7 +472,7 @@ function panel(kind,markup){
 
  modal=kind;paper.innerHTML=markup;paper.scrollTop=0;
  if(!sheet.open)sheet.showModal();
- $('return').textContent=kind==='case'&&origin?'←　返回'+(origin==='map'?'创作星图':'作品索引'):'←　返回'+(stage==='home'?'星系':stage==='detail'?'作品':'星群');
+ $('return').textContent=kind==='case'&&origin?'←　返回'+(origin==='about'?'关于':origin==='map'?'创作星图':'作品索引'):'←　返回'+(stage==='home'?'星系':stage==='detail'?'作品':'星群');
  paper.focus({preventScroll:true})
 }
 function closeModal(){
@@ -439,9 +482,26 @@ function closeModal(){
  focusBeforeSheet=null;resumeAfterSheet=false
 }
 $('dismiss').onclick=closeModal;sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}});sheet.oncancel=e=>{e.preventDefault();closeModal()};
-$('return').onclick=()=>{if(modal==='case'&&origin){index(origin);paper.scrollTop=priorScroll;paper.querySelector('[data-case="'+caseId+'"]')?.focus({preventScroll:true})}else closeModal()};
+$('return').onclick=()=>{if(modal==='case'&&origin==='about'){
+  const from=authorRow;about();paper.scrollTop=priorScroll;paper.querySelector('[data-study="'+from+'"]')?.focus({preventScroll:true})
+ }else if(modal==='case'&&origin){index(origin);paper.scrollTop=priorScroll;paper.querySelector('[data-case="'+caseId+'"]')?.focus({preventScroll:true})}else closeModal()};
 const navTitle=(en,title)=>'<div class="fine">'+en+'</div><h2 id="heading">'+title+'</h2>';
 function poster(i){return media[i]?'posters/'+i+'.webp':covers[i]}
+function drawAtlas(layer){
+ const p=layer.getContext('2d'),random=spaceRand(14129);
+ const w=layer.width=Math.max(480,Math.min(2200,Math.round(layer.offsetWidth*1.6)));
+ const h=layer.height=Math.max(450,Math.min(1100,Math.round(layer.offsetHeight*1.6)));
+ p.globalCompositeOperation='lighter';
+ const total=Math.round(w*h/195);
+ for(let j=0;j<total;j++){
+  const x=random(),m=(random()+random()+random()-1.5),y=j%2?.77-x*.56+.12*Math.sin(x*7)+m*.23:random();
+  const r=.45+1.3*random()**9;
+  p.globalAlpha=(.15+.69*random()**3)*(j%2?.68:.8);
+  if(r>1.68){p.globalAlpha=.6;p.drawImage(sparkles[j%2?2:1],x*w-11,y*h-11,22,22)}
+  p.fillStyle=j%9===0?'#ffdebc':j%4===0?'#c5f0ff':'#86a8ed';
+  p.fillRect(x*w,y*h,r,r);
+ }
+}
 function index(type='gallery'){
  view=type;
  const rank=sequence.filter(i=>category==='全部'||(category==='代表作'?featured.includes(i):cases[i][0]===category));
@@ -456,15 +516,20 @@ function index(type='gallery'){
  const layouts=Object.entries(layoutNames).map(([key,name])=>
   '<button data-layout="'+key+'" aria-pressed="'+(key===type)+'" title="'+name+'" aria-label="'+name+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+layoutIcons[key]+'"/></svg><span>'+name+'</span></button>').join('');
  const heading='<div class="headingRow"><div>'+navTitle('PROJECT ARCHIVE　 /　 '+pad(rank.length),type==='map'?'创作星图':'作品索引')+'</div><div id="views" role="group" aria-label="切换视图">'+layouts+'</div></div>';
- const pos=[[84,35],[58,17],[26,83],[12,61],[77,12],[81,77],[15,19],[61,67],[31,39],[42,61]];
+ const pos=[[84,38],[52,19],[30,85],[12,60],[80,11],[83,80],[15,18],[62,65],[31,39],[38,61]];
  let rows=rank.map(i=>'<button class="projectRow" data-case="'+i+'" style="--ink:'+data[i].color+'"><span class="emblem">'+glyph(i)+'</span><span><b>'+data[i].name+'</b><small>'+cases[i][1]+'</small></span><span class="genre">'+cases[i][0]+'</span><span class="level">'+(featured.includes(i)?'代表作':'实验')+'</span><span>↗</span></button>').join('');
- let chart='<div class="chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+[[6,8],[1,4],[2,3],[5,7],[8,1],[8,7],[4,0],[7,2],[9,8],[9,7]].filter(p=>p.every(i=>rank.includes(i))).map(([a,b])=>'<line x1="'+pos[a][0]+'" y1="'+pos[a][1]+'" x2="'+pos[b][0]+'" y2="'+pos[b][1]+'"/>').join('')+'</svg>'+rank.map(i=>'<button data-case="'+i+'" style="--ink:'+data[i].color+';left:'+pos[i][0]+'%;top:'+pos[i][1]+'%"><span class="emblem">'+glyph(i)+'</span>'+data[i].name+'</button>').join('')+'</div>';
+ if(rank.length<=4){
+  const places={1:[[50,47]],2:[[29,56],[71,34]],3:[[21,47],[54,23],[72,70]],4:[[18,33],[51,20],[76,52],[38,73]]};
+  rank.forEach((i,j)=>pos[i]=places[rank.length][j]);
+ }
+ let chart='<div class="chart"><canvas aria-hidden="true"></canvas><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">'+(rank.length<=4?rank.slice(1).map((i,j)=>[rank[j],i]):[[6,8],[1,4],[2,3],[5,7],[8,1],[8,7],[4,0],[7,2],[9,8],[9,7]]).filter(p=>p.every(i=>rank.includes(i))).map(([a,b])=>'<line x1="'+pos[a][0]+'" y1="'+pos[a][1]+'" x2="'+pos[b][0]+'" y2="'+pos[b][1]+'"/>').join('')+'</svg>'+rank.map(i=>'<button data-case="'+i+'" style="--ink:'+data[i].color+';left:'+pos[i][0]+'%;top:'+pos[i][1]+'%"><span class="emblem">'+glyph(i)+'</span>'+data[i].name+'</button>').join('')+'</div>';
  const gallery='<div class="gallery">'+rank.map((i,index)=>
   '<button class="tile" data-case="'+i+'" style="--rank:'+Math.min(index,5)+';--ink:'+data[i].color+'">'+
-   '<span class="still"><img loading="lazy" alt="" src="'+poster(i)+'"><span class="intent">'+cases[i][1]+'</span></span>'+
+   '<span class="still"><img loading="lazy" alt="" src="'+poster(i)+'"><span class="folio" aria-hidden="true">'+glyph(i)+'<i></i>'+pad(numberOf(i))+'</span><span class="intent">'+cases[i][1]+'</span></span>'+
    '<span class="tileTitle"><b>'+data[i].name+'</b><svg aria-hidden="true"><use href="#next"/></svg></span>'+
    '<small><span>'+cases[i][0]+'</span><i></i>'+data[i].en+'</small></button>').join('')+'</div>';
  panel(type,heading+tabs+(type==='map'?chart:type==='list'?rows:gallery));
+ if(type==='map')drawAtlas(paper.querySelector('.chart canvas'));
  paper.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{
   if(b.dataset.layout===type)return;
   index(b.dataset.layout);
@@ -483,18 +548,27 @@ function index(type='gallery'){
 function study(i,from=''){
  origin=from;caseId=i;let it=data[i],a=cases[i];
  const film=media[i]?'<figure><video preload="metadata" muted controls playsinline '+(i===1||i===3||i===6||i===7||i===9||i===0||i===4||i===8?'data-project-film':'src="'+media[i]+'"')+'></video><figcaption>'+(i===1||i===3||i===6||i===7||i===9?i===1?'星海行运　·　作品演示　01:22':i===3?'每日夸夸鸡　·　作品演示　00:47':i===9?'苹果糖小铺　·　制作演示　02:40':i===7?'记忆书店　·　作品演示　01:05':'雪线之上　·　雪道实机演示　02:00':i===4?'未完成博物馆　·　宣传片　02:20':i===5?'校猫日记　·　作品演示　01:22':i===0?'万家灯火　·　作品演示　01:33':'垃圾岛求生指南　·　宣传片　02:56')+'</figcaption></figure>':'<figure class="concept"><img width="768" height="768" src="'+covers[i]+'" alt="'+it.name+'概念插画"><figcaption>'+it.name+'　·　概念插画</figcaption></figure>';
- panel('case','<div class="caseGrid"><section>'+navTitle(pad(i+1)+'　/　'+it.en,it.name)+'<h3>'+a[1]+'</h3><p>'+it.desc+'</p><div class="actions">'+(i===8?'':'<a class="cta" id="try" target="_blank" rel="noopener">进入作品 ↗</a>')+'<button id="locate">定位星球　◎</button></div>'+film+'</section><section>'+['起点','设计选择','迭代过程','下一步验证'].map((k,j)=>'<div class="chapter"><small>0'+(j+1)+'　'+k+'</small><p>'+a[j+2]+'</p></div>').join('')+'<button class="nextCase" id="nextCase">下一个案例　'+data[sequence[(sequence.indexOf(i)+1)%N]].name+' →</button></section></div>');
+ panel('case','<div class="caseGrid study" style="--ink:'+it.color+'"><section>'+navTitle(pad(numberOf(i))+'　/　'+it.en,it.name)+'<h3>'+a[1]+'</h3><p>'+it.desc+'</p><div class="actions">'+(i===8?'':'<a class="cta" id="try" target="_blank" rel="noopener">'+it.action+' ↗</a>')+'<button id="locate">定位星球　◎</button></div>'+film+'</section><section>'+['最初的问题','我做的选择','改过的地方','还想验证什么'].map((k,j)=>'<div class="chapter"><small>0'+(j+1)+'　'+k+'</small><p>'+a[j+2]+'</p></div>').join('')+'<button class="nextCase" id="nextCase">下一篇　'+data[sequence[(sequence.indexOf(i)+1)%N]].name+' →</button></section></div>');
  if(media[i]){
   const v=paper.querySelector('video');v.poster=poster(i);v.setAttribute('aria-label',it.name+'作品演示');
   if(v.hasAttribute('data-project-film'))projectPlayer(v,false,i);
  }
- if(i!==8){let btn=$('try');btn.href=it.file;if(local[i]){btn.removeAttribute('href');btn.textContent='正在准备作品';localLink(i).then(url=>{btn.href=url;btn.textContent='进入作品 ↗'})}}
+ if(i!==8){let btn=$('try');btn.href=it.file;if(local[i]){btn.removeAttribute('href');btn.textContent='正在准备作品';localLink(i).then(url=>{btn.href=url;btn.textContent=it.action+' ↗'})}}
  $('nextCase').onclick=()=>study(sequence[(sequence.indexOf(i)+1)%N],from);
  $('locate').onclick=()=>{closeModal();openWork(i)};
 }
+let authorRow=0;
 function about(){
- panel('about','<div class="caseGrid"><section>'+navTitle('ABOUT　 /　 HUAI’AN','你好，我是淮安。')+'<h3>我喜欢把抽象的想法，变成可以走进去的世界。</h3><p>我在华南理工大学学习环境设计与工业设计。从一间书店的窗户，到雪道上的第一次转弯，我喜欢观察人走进一个空间后，会先看哪里，又会在哪一步停下来。</p><p>我用 AI 制作可交互的原型，在体验中发现问题，再修改规则、信息和反馈。</p><div class="actions"><a class="cta" href="mailto:han4293@qq.com">han4293@qq.com ↗</a><button id="copy">复制邮箱</button></div><p><a href="https://github.com/hanjiqi19-ux" target="_blank" rel="noopener">GitHub　↗</a></p></section><section>'+[['空间与交互','从《星海行运》开始，看看我怎样把星表里的数据变成一片可以探索的天空。',1],['产品与叙事','《记忆书店》从家人和照片入手，探索如何让记录往事这件事更容易开始。',7],['规则与反馈','在《雪线之上》里，我反复调整转向、摔倒和重新起身的反馈。',6]].map(([k,v,i])=>'<div class="chapter"><small>'+k+'</small><p>'+v+'</p><button data-study="'+i+'">阅读案例 →</button></div>').join('')+'<p class="credits">星空影像与纹理来源　ESO / S. Brunier、NASA、ESA、J. Kastner、JPL、USGS。蝴蝶星云 NGC 6302 的双翼以发光粒子模拟。星云深度、星点、星环和运动速度为艺术化呈现。</p></section></div>');
- paper.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>study(+b.dataset.study));
+ const stories=[
+  [6,'滑得太快时，新手先看哪里？'],
+  [7,'怎么请长辈讲起往事？'],
+  [1,'满天星里，哪一颗属于我的星座？']
+ ];
+ const doors=stories.map(([i,h])=>'<button class="door" data-study="'+i+'" style="--ink:'+data[i].color+'"><img alt="" src="'+poster(i)+'"><span><small>'+data[i].name+'</small><b>'+h+'</b></span><svg aria-hidden="true"><use href="#next"/></svg></button>').join('');
+ panel('about','<div class="caseGrid profile"><section>'+navTitle('ABOUT　 /　 HUAI’AN','你好，我是淮安。')+'<h3>走进一间书店，<br>你会在哪里停下？</h3><p>我在华南理工大学学习环境设计与工业设计。设计一间书店时，我会想，哪扇窗边的光最适合读书？做《记忆书店》时，我想试试，一张旧照片能不能引出家人的一段往事。</p><p>我用 AI 把想法做成可以玩的原型。看别人试玩，我最留心他们在哪一步犹豫。那往往就是下一版要改的地方。</p><div class="actions"><a class="cta" href="mailto:han4293@qq.com">han4293@qq.com ↗</a><button id="copy">复制邮箱</button></div><a class="authorSite" href="https://github.com/hanjiqi19-ux" target="_blank" rel="noopener">GitHub　↗</a></section><section><div class="readingHead">设计手记</div>'+doors+'</section></div><p class="credits">星空影像与纹理来源　ESO / S. Brunier、NASA、ESA、J. Kastner、JPL、USGS。蝴蝶星云 NGC 6302 的双翼以发光粒子模拟。星云深度、星点、星环和运动速度为艺术化呈现。</p>');
+ paper.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{
+  priorScroll=paper.scrollTop;authorRow=+b.dataset.study;study(authorRow,'about')
+ });
  $('copy').onclick=async e=>{try{await navigator.clipboard.writeText('han4293@qq.com');e.target.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents(paper.querySelector('a'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='已选中，请复制'}}
 }
 function localLink(i){return urls[i]??=(async()=>{const bin=Uint8Array.from(atob(local[i]),c=>c.charCodeAt(0)),raw=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();return URL.createObjectURL(new Blob([raw],{type:'text/html;charset=utf-8'}))})()}
@@ -1635,20 +1709,28 @@ function gleam(ctx,X,Y,r,col,alpha,spike){
 const tau=2*Math.PI,wrap=n=>(n%N+N)%N,delta=n=>wrap(n+N/2)-N/2;
 let paused=false; $('pauseOrbit').onclick=()=>{paused=!paused;$('pauseOrbit').textContent=paused?'继续公转':'暂停公转'};let flight=0,velocity=1,loaded=false;function power(i){return [0,.9,1,.47,.23,0,.90,.52,0,.88][i]*(.77+.23*daylight)}
 let stage='home',elapsed=0,prevTime=0,lastView='',turn=0,fan=0,focus=0,arrival=0,goal=1,position=1,enter=false;
-const notes=['倒计时结束后，点击夜空放烟花，试着在不同高度连续点亮一片天。','从星座进入天球，再切换行星和宫位，观察同一片星空的不同视角。','先选一个愿望，再记录今天的感受。星光档案会留住你的每一次练习。','轻轻摸一摸苹果啾啾，听它说一句夸奖，把今天的鼓励做成海报。','走进展馆，打开感兴趣的展品，读一读每件作品停下来的原因。','找到一只熟悉的猫，翻阅它的日记，看看不同同学眼中的它。','从教学雪道出发，练习转弯、减速和避让，再去挑战更陡的坡道。','翻开「我的书」，从一张旧照片或一段往事开始，写下家人的故事。'];
-const dots=data.map((v,i)=>{let el=document.createElement('button');el.setAttribute('aria-label','切换至'+v.name);el.title=v.name;el.onclick=()=>choose(i);$('rail').append(el);return el});
-notes.push('查看设计过程，播放宣传片，留意风暴前的物资选择。');notes.push('看看柜台上的订单，选一颗苹果，蘸上糖浆，再按客人的喜好装饰。');function fill(i){
+const notes=["切换一种花形，在江面上方连续点两次，看看两朵烟花怎样叠在一起。", "选一颗你认识的星，拉近镜头，再切回星座全景。", "写下一个愿望，听一段引导，或写几句给明天的自己。", "摸摸啾啾，听它开口。喜欢的那句话还可以存成一张海报。", "从一幅看起来最空的画框开始，打开它背后的故事。", "认出一只熟悉的猫，看看还有谁遇见过它。", "先在教学道练刹车。能在旗门前稳稳停下，再加快速度。", "打开「我的书」，选一位家人，从照片里最小的细节讲起。", "留意风暴预警出现的时刻，看看拾荒、制作和家园防守如何相互影响。", "接下一张订单，先看清口味，再决定整颗包装还是切块装杯。"];
+const dots=data.map((v,i)=>{let el=document.createElement('button');el.setAttribute('aria-label','切换至'+v.name);el.dataset.name=v.name;el.style.setProperty('--star',v.color);
+ el.onclick=()=>choose(i);return el});
+$('rail').append(...sequence.map(i=>dots[i]));
+function fill(i){
  if(wrap(i)===9&&selected!==9){candyYaw=0;candyPitch=.336;candyPause=time+.22}
  selected=wrap(i);let it=data[selected];
  if(stage==='detail'){syncAddress();$('status').textContent=it.name}
  $('caption').setAttribute('aria-label','查看'+it.name+'详情');
+ $('caption').classList.toggle('wideName',it.name.length>=6);
+ $('left').setAttribute('aria-label','上一件作品，'+data[wrap(selected-1)].name);
+ $('right').setAttribute('aria-label','下一件作品，'+data[wrap(selected+1)].name);
  $('share').querySelector('span').textContent='复制链接';
  $('world').style.setProperty('--aura',colors[selected]);
  $('world').style.setProperty('--accent','color-mix(in srgb,'+it.color+' 42%,#d0e9ff)');
   for(let k of ['desc','en','title'])$(k).textContent=k==='title'?it.name:it[k];
  $('title').classList.toggle('long',it.name.length>6);
  $('tags').replaceChildren(...it.tags.map(tag=>{let el=document.createElement('span');el.textContent=tag;return el}));$('visit').href=it.file;
- $('visit').hidden=selected===8;$('caseBtn').textContent=selected===8?'观看宣传片与案例　↗':'设计过程　↗';
+ $('visit').hidden=selected===8;
+ $('visit').firstChild.textContent=it.action+' ';
+ $('caseBtn').textContent=selected===8?'阅读设计手记　↗':'设计手记　↗';
+ $('note').querySelector('.fine').textContent=selected===8?'看片提示':'试一试';
  if(local[selected]){
   let id=selected;$('visit').removeAttribute('href');
   localLink(id).then(url=>{if(id===selected)$('visit').href=url})
@@ -1656,8 +1738,8 @@ notes.push('查看设计过程，播放宣传片，留意风暴前的物资选�
  $('feature').innerHTML=glyph(selected)+cases[selected][1];
  $('tip').textContent=notes[selected];
  $('activeName').textContent=it.name;$('activeEn').textContent=it.en;
- $('count').textContent=pad(selected+1)+'　/　'+pad(N);
- $('rail').style.setProperty('--tick',selected);
+ $('count').textContent=pad(numberOf(selected))+'　/　'+pad(N);
+ $('rail').style.setProperty('--tick',numberOf(selected)-1);
  dots.forEach((el,j)=>{el.classList.toggle('active',j===selected);el.setAttribute('aria-pressed',j===selected)});
 }
 let keyboardInput=false;
@@ -1828,6 +1910,80 @@ function wingMist(){
  }
  return a
 }
+// Pearlescent strands ride the same field as the diffuse wings. Only one
+// cached composite needs to be resampled as the camera drifts.
+let filigree;
+function makeStrands(){
+ const n=M?1056:1664,layer=surface(n,n),p=layer.getContext('2d',{willReadFrequently:true}),rnd=spaceRand(942761);
+ p.translate(n/2,n/2);p.scale(n/1000,n/1000);p.globalCompositeOperation='lighter';
+ const groups=[
+  [-36,-109,57,-229,76,-339,'#ffb38f','#ffe7cc',1],
+  [33,-78,143,-260,258,-340,'#b977f4','#ffbcfc',.65],
+  [135,-90,324,-66,477,-338,'#229aff','#67fff8',.93],
+  [191,75,344,-7,452,-191,'#2685fc','#78f9ff',.52],
+  [113,60,243,183,404,-33,'#115fb1','#47f3ff',.57],
+  [22,106,-67,248,-148,347,'#f7769c','#fff2cd',1],
+  [-64,90,-166,235,-293,337,'#894ec2','#b3b2ff',.52],
+  [-130,48,-213,44,-401,328,'#0077f5','#60faff',.92],
+  [-107,-58,-282,-91,-435,39,'#265eee','#3ad9ff',.4],
+  [-99,-93,-246,-156,-335,-108,'#2688ee','#8bfaff',.86]
+ ];
+ for(const [a,b,c1,f,x,y,tint,edge,br] of groups){
+  const r=Math.hypot(x,y),nx=-y/r,ny=x/r,phase=rnd()*tau;
+  const g=p.createLinearGradient(0,0,x,y);
+  g.addColorStop(0,'#ffffff00');g.addColorStop(.26,'#ffeeff90');g.addColorStop(.6,edge);g.addColorStop(.88,tint+'3e');g.addColorStop(1,tint+'00');
+  p.strokeStyle=g;
+  for(let j=0;j<25;j++){
+   const angle=phase+(rnd()-.5)*1.5,splay=(rnd()-.5)*(j<13?12:63);
+   p.beginPath();
+   for(let k=0;k<=154;k++){
+    const u=k/154,v=1-u,w=Math.sin(u*Math.PI);
+    const sway=splay*u*(.85+.22*Math.sin(11*u+angle))+w*(8*Math.sin(10*u+phase)+2.2*Math.sin(18*u+angle)+1.3*Math.sin(48*u+angle)+.45*Math.sin(86*u+angle*2));
+    const xx=u*(3*v*v*a+u*(3*v*c1+u*x))+nx*sway,yy=u*(3*v*v*b+u*(3*v*f+u*y))+ny*sway;
+    p.lineTo(xx,yy);
+    if(rnd()<.15){
+     let s=.35+rnd()**5*1.18;
+     p.fillStyle=edge;p.globalAlpha=rnd()*w*.94*br;
+     p.fillRect(xx+(rnd()-.5)*16,yy+(rnd()-.5)*16,s,s)
+    }
+   }
+   p.lineWidth=j<4?1.2+3*rnd():.34+rnd()*.68;
+   p.globalAlpha=(j<4?.052:j<13?.146:.104)*br;p.stroke();
+  }
+ }
+ return {layer,veins:outlines.map(a=>new Path2D(a))}
+}
+function tracing(o,px,py,t,vis){
+ if(!filigree)filigree=makeStrands();
+ const angle=Math.atan2(o.sin,o.cos)-.161,breath=reduce?0:Math.sin(.58*t);
+ const r=o.zoom*(.995+.008*breath+.026*coreHeat);
+ d.save();d.translate(px,py);d.rotate(angle+breath*.007);
+ d.globalAlpha=(.69+.22*coreHeat)*vis;
+ d.drawImage(filigree.layer,-r/2,-r/2,r,r);
+ d.restore()
+}
+function butterflyHint(px,py,o,t,vis){
+ if(coreHeat>.035){
+  d.save();d.translate(px,py);d.globalCompositeOperation='source-over';
+  d.rotate(-.28);d.globalAlpha=vis*coreHeat*.97;
+  const m=Math.min(158,o.zoom*.195)/1040;
+  d.scale(m*(.82+.18*Math.sin(6.3*t))*coreHeat,m*(.72+.28*coreHeat));
+  const g=d.createLinearGradient(0,-352,0,733);
+  g.addColorStop(0,'#cfffff');g.addColorStop(.46,'#ffdcc9');g.addColorStop(1,'#b8f8ff60');
+  const wash=d.createLinearGradient(0,-342,0,630);
+  wash.addColorStop(0,'#9cffff5a');wash.addColorStop(.3,'#366dce6a');wash.addColorStop(.47,'#dd9ad772');wash.addColorStop(.8,'#149cb176');wash.addColorStop(1,'#a5f5ff41');
+  d.strokeStyle=g;d.lineWidth=8;d.fillStyle=wash;
+  d.beginPath();d.moveTo(0,115);d.lineTo(0,-9);d.stroke();
+  for(let s=0;s<2;s++){
+   d.scale(-1,1);
+   for(const wing of filigree.veins){d.fill(wing);d.stroke(wing)}
+   d.lineWidth=4.5;d.beginPath();d.moveTo(0,0);d.quadraticCurveTo(27,-78,63,-122);d.moveTo(4,-9);d.quadraticCurveTo(44,-132,190,-205);d.lineTo(264,-293);
+   d.moveTo(190,-205);d.lineTo(281,-221);d.moveTo(5,26);d.quadraticCurveTo(242,140,123,373);d.moveTo(4,20);d.quadraticCurveTo(90,-43,287,-38);d.stroke();d.lineWidth=8
+  }
+  d.restore()
+ }
+}
+
 function glowNest(o,t){
  const active=stage==='home'&&!original;
  const px=o.x-o.zoom*.013,py=o.y+o.zoom*.003,r=o.zoom,vis=o.visibility;
@@ -1845,7 +2001,8 @@ function glowNest(o,t){
  d.save();d.translate(px,py);d.rotate(Math.atan2(o.sin,o.cos)-.161+.004*Math.cos(t*.23));
  d.globalAlpha=.87*vis;const depth=(1+.007*Math.sin(t*.37))*r;
  d.drawImage(haloMap,-depth*.5,-depth*.5,depth,depth);d.restore();
- const a=(.75+.25*Math.sin(.91*t)+.5*coreHeat)*vis;
+ tracing(o,px,py,t,vis);
+ const a=(.75+.25*Math.sin(.91*t)-.40*coreHeat)*vis;
  for(let i=0;i<(M?190:420);i++){
   const [q,k,seed,v,z,ph]=drifting[i],age=(q+.042*t*(.25+v)+coreHeat*.045)%1;
   const ax=(i%2===0?1:-1)*r*age*(.24+.34*seed),ay=ax*(-.54+(k-.5)*1.52)+r*age*(.023*Math.sin(7*age+ph+t*.42));
@@ -1853,12 +2010,13 @@ function glowNest(o,t){
   const spin=Math.atan2(o.sin,o.cos)-.16;
   luminousStar(d,px+ax*Math.cos(spin)-ay*Math.sin(spin),py+ay*Math.cos(spin)+ax*Math.sin(spin),v>.7?1:z>.4?4:2,(.36+z**5*1.1)*(M?.78:1),twinkle*.85)
  }
- glowAt(d,px,py,r*.137,'#ffc39b',amp*(.37+.45*coreHeat),.34,-.58);
- glowAt(d,px,py,r*.076,'#f8ddff',vis*(.60+coreHeat*.24));
- glowAt(d,px,py,r*.04,'#ffffff',amp,.068);
+ glowAt(d,px,py,r*.137,'#ffc39b',amp*(.37-.18*coreHeat),.34,-.58);
+ glowAt(d,px,py,r*.076,'#f8ddff',vis*(.60-coreHeat*.38));
+ glowAt(d,px,py,r*.04,'#ffffff',amp*(1-.57*coreHeat),.068);
  diffraction(d,px,py,r*(.235+.11*coreHeat),'#ffe2cf',.86*a+.33*vis,-.025);
  diffraction(d,px,py,r*(.073+.047*coreHeat),'#dff7ff',vis*.76,-1.32);
- luminousStar(d,px,py,2,(M?3.2:4.6)*(1+coreHeat),vis,true);
+ luminousStar(d,px,py,2,(M?3.2:4.6)*(1-.54*coreHeat),vis,true);
+ butterflyHint(px,py,o,t,vis);
  d.restore()
 }
 function skyPass(t,level,focusDim){
@@ -2120,12 +2278,12 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  const ease=reduce?1:1-Math.exp(-dt*9);
  if(!modal){elapsed+=raw;time+=reduce?0:dt}
  if(stage==='unfold'&&!modal){
-  wingU=clamp(wingU+Math.min(raw,.38)*wingRate/5.35);
+  wingU=clamp(wingU+Math.min(raw,.38)*wingRate/3.85);
   wingRate=lerp(wingRate,1,dt*1.85);
   if(wingU>=1||reduce)finishWings()
  }
  if(stage==='orbit'){
-  if(!paused&&!modal){flight+=Math.min(.42,raw)*(flight<1.56?Math.min(velocity,1.22):velocity);velocity=lerp(velocity,1,Math.min(dt*2,1))}
+  if(!paused&&!modal){flight+=1.45*Math.min(.42,raw)*(flight<1.56?Math.min(velocity,1.22):velocity);velocity=lerp(velocity,1,Math.min(dt*2,1))}
   let u=reduce?8:flight<1.56?flight*(1.03/1.56):1.03+(flight-1.56)*1.36;
   arrival=smooth(0,1.03,u);
   const v=clamp((u-1.03)/5.6);
@@ -2150,6 +2308,8 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  $('original').hidden=stage!=='home';
  if($('original').dataset.state!==String(original)){
   $('original').dataset.state=String(original);
+  $('quickList').querySelector('span').textContent=original?'探索星球':'随蝶启程';
+  document.body.classList.toggle('milky',original);
   $('original').lastChild.textContent=original?'银河':'蝴蝶星云';
   $('original').title=original?'切换为蝴蝶星云':'切换为银河';
   $('original').setAttribute('aria-label',$('original').title);
@@ -2260,14 +2420,14 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  $('fan').hidden=fan<.67||focus>.29;$('fan').style.opacity=smooth(.67,1,fan)*(1-smooth(0,.28,focus));
  $('caption').style.opacity=1-.66*smooth(0,.82,Math.abs(goal-position));
  $('step').hidden=focus>0;$('switch').hidden=stage==='home'||stage==='unfold';
- const uiSignature=[stage,macro,M,selected,!!focus].join('/');
+ const uiSignature=[stage,macro,M,selected,!!focus,original].join('/');
  if(uiSignature!==uiKey){
   uiKey=uiSignature;
-  $('step').firstChild.textContent=stage==='home'?(M?'上滑探索':'滚动探索'):stage==='unfold'?'跳过展翅':'查看作品';
+  $('step').firstChild.textContent=stage==='home'?(original?'探索星球':M?'上滑展翅':'滚动展翅'):stage==='unfold'?'直达星群':'查看详情';
   $('step').querySelector('svg').style.rotate=stage==='home'?'90deg':'-45deg';
   $('back').textContent=stage==='fan'?'返回星云':macro?'退出特写':'返回星群';
-  $('phase').textContent=pad(focus?selected+1:1);$('end').textContent=focus?pad(N):'03';
-  $('scale').firstChild.style.width=(focus?(selected+1)/N:1/3)*100+'%';
+  $('phase').textContent=pad(focus?numberOf(selected):1);$('end').textContent=focus?pad(N):'03';
+  $('scale').firstChild.style.width=(focus?numberOf(selected)/N:1/3)*100+'%';
   $('works').classList.toggle('on',stage!=='home');$('galaxy').classList.toggle('on',stage==='home');
  }
  if(!$('pins').classList.contains('ready')){
@@ -2280,7 +2440,7 @@ if(document.hidden){prevTime=now;requestAnimationFrame(frame);return;}
  window.progress=arrival+turn+fan+focus;requestAnimationFrame(frame)
 }
 $('about').onclick=about;
-$('quickList').onclick=()=>{browse();entrance()};
+$('quickList').onclick=()=>{if(reduce||original){browse();entrance()}else start()};
 $('quick').onclick=()=>{category='全部';index()};
 $('openChart').onclick=()=>{category='全部';index('map')};
 $('caseBtn').onclick=()=>study(selected);
@@ -2290,7 +2450,7 @@ $('peek').onclick=()=>zoom(true);
 $('back').onclick=()=>macro?zoom(false):stage==='fan'?home():retreat();
 $('prev').onclick=()=>jump(selected-1);$('nextStar').onclick=()=>jump(selected+1);
 $('home').onclick=$('galaxy').onclick=home;$('works').onclick=$('quick').onclick;$('skip').onclick=browse;
-$('caption').onclick=$('step').onclick=()=>stage==='home'?start():stage==='unfold'?finishWings():choose(selected,true);
+$('caption').onclick=$('step').onclick=()=>stage==='home'?start():stage==='unfold'?browse():choose(selected,true);
 $('left').onclick=()=>choose(selected-1);$('right').onclick=()=>choose(selected+1);
 function move(dir){
  if(modal)return;
